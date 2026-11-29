@@ -178,6 +178,7 @@ final class FirebaseService {
     // MARK: - Sightings
 
     func createSighting(
+        id: String? = nil,
         photoURL: String?,
         thumbnailURL: String?,
         audioURL: String?,
@@ -192,7 +193,7 @@ final class FirebaseService {
     ) async throws -> String {
         guard let uid = currentUID else { throw AppError.notLoggedIn }
         let username = await fetchUsername() ?? "unknown"
-        let ref = db.collection("sightings").document()
+        let ref = id.map { db.collection("sightings").document($0) } ?? db.collection("sightings").document()
         var data: [String: Any] = [
             "userId": uid,
             "username": username,
@@ -241,7 +242,8 @@ final class FirebaseService {
             query = query.order(by: "createdAt", descending: true)
         }
         let snap = try await query.getDocuments()
-        var sightings = snap.documents.compactMap { try? $0.data(as: Sighting.self) }
+        let hidden = BlockedUsers.blockedIDs()
+        var sightings = snap.documents.compactMap { try? $0.data(as: Sighting.self) }.filter { !hidden.contains($0.userId) }
         if let r = region {
             sightings = sightings
                 .filter { $0.longitude >= r.minLng && $0.longitude <= r.maxLng }
@@ -260,7 +262,8 @@ final class FirebaseService {
                 group.addTask { try? await db.collection("sightings").document(id).getDocument(as: Sighting.self) }
             }
             var result: [Sighting] = []
-            for await sighting in group { if let sighting { result.append(sighting) } }
+            let hidden = BlockedUsers.blockedIDs()
+            for await sighting in group { if let sighting, !hidden.contains(sighting.userId) { result.append(sighting) } }
             return result.sorted {
                 ($0.createdAt?.dateValue() ?? .distantPast) > ($1.createdAt?.dateValue() ?? .distantPast)
             }
@@ -273,7 +276,8 @@ final class FirebaseService {
 
         let annSnap = try await db.collection("sightings").document(id)
             .collection("annotations").order(by: "createdAt", descending: true).getDocuments()
-        let annotations = annSnap.documents.compactMap { try? $0.data(as: AnnotationItem.self) }
+        let hidden = BlockedUsers.blockedIDs()
+        let annotations = annSnap.documents.compactMap { try? $0.data(as: AnnotationItem.self) }.filter { !hidden.contains($0.userId) }
 
         // Drop the first entry — it's the same bird as aiSpeciesSuggestion
         // above, already shown as the primary result; this is the rest.
@@ -293,6 +297,8 @@ final class FirebaseService {
             audioURL: data["audioURL"] as? String,
             mediaType: data["mediaType"] as? String ?? "photo",
             notes: data["notes"] as? String,
+            userId: data["userId"] as? String ?? "",
+            username: data["username"] as? String,
             aiSpeciesSuggestion: data["aiSpeciesSuggestion"] as? String,
             aiConfidence: data["aiConfidence"] as? Double,
             additionalSpecies: additionalSpecies,
@@ -301,7 +307,16 @@ final class FirebaseService {
         )
     }
 
+    /// Sends an annotation, or, when the sighting is still waiting in the upload queue, keeps it with the sighting and
+    /// sends it once the sighting exists.
     func submitAnnotation(sightingID: String, species: String, confidence: Double, behavior: String?, agePlumage: String?, reviewOfAI: String? = nil) async throws {
+        let queued = await UploadManager.shared.deferAnnotation(sightingID: sightingID, QueuedUpload.Annotation(
+            species: species, confidence: confidence, behavior: behavior, agePlumage: agePlumage, reviewOfAI: reviewOfAI))
+        if queued { return }
+        try await submitAnnotationNow(sightingID: sightingID, species: species, confidence: confidence, behavior: behavior, agePlumage: agePlumage, reviewOfAI: reviewOfAI)
+    }
+
+    func submitAnnotationNow(sightingID: String, species: String, confidence: Double, behavior: String?, agePlumage: String?, reviewOfAI: String? = nil) async throws {
         guard let uid = currentUID else { throw AppError.notLoggedIn }
         let username = await fetchUsername() ?? "unknown"
 
@@ -343,7 +358,7 @@ final class FirebaseService {
             guard let username = doc.data()["username"] as? String,
                   let count = doc.data()["annotationCount"] as? Int else { return nil }
             return LeaderboardEntry(id: doc.documentID, username: username, annotationCount: count)
-        }
+        }.filter { !BlockedUsers.blockedIDs().contains($0.id) }
     }
 }
 
