@@ -13,7 +13,7 @@ struct LiveBird: Identifiable, Equatable {
     var confidence: Float = 0
 }
 
-/// Incognito live view: runs the camera, finds birds in each frame, names them, and keeps nothing.
+/// Live View: runs the camera, finds birds in each frame, names them, and keeps nothing.
 /// Frames are looked at and dropped. There is no recording output, no audio input, no photo output, no saving and no
 /// network use anywhere in this class.
 ///

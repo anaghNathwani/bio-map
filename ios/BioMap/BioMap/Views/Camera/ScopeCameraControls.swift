@@ -1,7 +1,7 @@
 import SwiftUI
 import AVFoundation
 
-/// The same camera controls the main camera has (see LiveCameraVC), for the incognito live view: lens buttons and pinch
+/// The same camera controls the main camera has (see LiveCameraVC), for the Live View: lens buttons and pinch
 /// zoom measured in the native "1×" units, tap to focus with the yellow square, and drag up or down after a tap to change
 /// exposure. Zoom is applied on the device, so the frames the bird detector sees are zoomed exactly like the preview.
 @MainActor

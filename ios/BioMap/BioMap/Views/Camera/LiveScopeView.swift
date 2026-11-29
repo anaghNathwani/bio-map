@@ -1,7 +1,7 @@
 import SwiftUI
 import AVFoundation
 
-/// Incognito live view: the camera with a green, pixelated, terminal-style box and tag on every bird. Tap a bird to
+/// Live View: the camera with a green, pixelated, terminal-style box and tag on every bird. Tap a bird to
 /// pick it out. Nothing is recorded, saved or uploaded.
 struct LiveScopeView: View {
     @Environment(\.dismiss) private var dismiss
@@ -100,7 +100,7 @@ struct LiveScopeView: View {
         HStack {
             HStack(spacing: 6) {
                 Rectangle().fill(Self.green).frame(width: 8, height: 8)
-                Text("LIVE  ·  INCOGNITO").font(.system(size: 12, weight: .bold, design: .monospaced))
+                Text("LIVE VIEW").font(.system(size: 12, weight: .bold, design: .monospaced))
             }
             .foregroundStyle(Self.green)
             .padding(.horizontal, 10).padding(.vertical, 6)
