@@ -44,6 +44,15 @@ service cloud.firestore {
       }
     }
 
+    // Collection-group access to annotations. The nested rule above only covers reads and deletes made through a
+    // specific sighting; deleting an account has to find every annotation its owner wrote across all sightings
+    // (a collectionGroup query), which needs this recursive rule. Annotations were already public, and a client can
+    // still only delete its own. Needs a collection-group index on annotations.userId (docs/ACCOUNT_DELETION.md).
+    match /{path=**}/annotations/{annotationID} {
+      allow read: if true;
+      allow delete: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
     // Model versions: published only by the trusted server-side pipeline
     // (Admin SDK, bypasses these rules — see ml_pipeline/publish_model.py).
     // Publicly readable so ModelManager can check for updates and download
@@ -94,6 +103,24 @@ service cloud.firestore {
         && request.resource.data.message is string
         && request.resource.data.message.size() >= 1
         && request.resource.data.message.size() <= 4000;
+      allow update, delete: if false;
+    }
+
+    // Reports of sightings or annotations (ios ReportSheet -> FirebaseService.submitReport). Signed-in users
+    // can add their own; nobody can read, edit or delete them from a client. ml_pipeline/notify_waitlist_signups.py
+    // (Admin SDK) emails new ones; they are also readable in the Firebase console under `reports`.
+    match /reports/{reportID} {
+      allow read: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['reporterId', 'targetType', 'sightingId', 'targetUserId', 'reason', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['reporterId', 'reporterName', 'targetType', 'sightingId', 'annotationId',
+             'targetUserId', 'targetUsername', 'reason', 'details', 'appVersion', 'createdAt', 'notified'])
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.targetType in ['sighting', 'annotation']
+        && request.resource.data.reason in ['spam', 'harassment', 'inappropriate', 'false_report', 'privacy', 'other']
+        && (!('details' in request.resource.data)
+            || (request.resource.data.details is string && request.resource.data.details.size() <= 1000));
       allow update, delete: if false;
     }
 
