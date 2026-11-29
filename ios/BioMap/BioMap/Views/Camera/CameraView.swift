@@ -89,7 +89,7 @@ struct CameraView: View {
         .alert("Sighting Submitted!", isPresented: $showPlainSuccess) {
             Button("Great!") {}
         } message: {
-            Text("Your sighting has been added to the map and queued for community annotation.")
+            Text("It is in your upload queue and will appear on the map as soon as it has sent. You can keep going.")
         }
     }
 
@@ -213,12 +213,8 @@ struct CameraView: View {
                     Task { await vm.upload() }
                 } label: {
                     HStack(spacing: 8) {
-                        if vm.isUploading {
-                            ProgressView()
-                        } else {
-                            Image(systemName: "paperplane.fill")
-                        }
-                        Text(vm.isUploading ? "Uploading…" : "Submit sighting")
+                        Image(systemName: "paperplane.fill")
+                        Text("Submit sighting")
                     }
                 }
                 .buttonStyle(PillButtonStyle())
@@ -334,7 +330,7 @@ struct CameraView: View {
         return VStack(spacing: 12) {
             captureRow
             Button { showLiveScope = true } label: {
-                Label("Incognito live view", systemImage: "eye.slash")
+                Label("Live View", systemImage: "video.fill")
                     .font(Theme.sansMedium(13))
                     .foregroundStyle(c.fgSoft)
                     .frame(maxWidth: .infinity)

@@ -91,6 +91,8 @@ final class CameraViewModel: NSObject, ObservableObject, CLLocationManagerDelega
         error = nil
     }
 
+    /// Queues the sighting and returns at once, so the next photo can be taken while this one uploads
+    /// (see UploadManager, which keeps it across app launches and retries on its own).
     func upload() async {
         guard let image = capturedImage,
               let data = image.jpegData(compressionQuality: 0.85) else {
@@ -100,53 +102,30 @@ final class CameraViewModel: NSObject, ObservableObject, CLLocationManagerDelega
         // Use last known location, or fall back to a default if GPS hasn't fixed yet
         // (simulator never gets GPS — real device will have a proper fix)
         let location = lastLocation ?? CLLocation(latitude: 37.7749, longitude: -122.4194)
-
-        isUploading = true
         error = nil
-        let sightingID = UUID().uuidString
-        do {
-            let (photoURL, thumbURL) = try await FirebaseService.shared.uploadImage(data, sightingID: sightingID)
-            _ = try await FirebaseService.shared.createSighting(
-                photoURL: photoURL,
-                thumbnailURL: thumbURL,
-                audioURL: nil,
-                mediaType: "photo",
-                latitude: location.coordinate.latitude,
-                longitude: location.coordinate.longitude,
-                notes: notes.isEmpty ? nil : notes,
-                aiSpecies: aiSuggestion?.species,
-                aiConfidence: aiSuggestion.map { Double($0.confidence) },
-                aiAdditionalSpecies: aiAdditionalSuggestions
-            )
-            lastUploadedSightingID = sightingID
-            lastAISuggestion = aiSuggestion
-            lastAdditionalSuggestions = aiAdditionalSuggestions
-            uploadSuccess = true
-            capturedImage = nil
-            aiSuggestion = nil
-            aiCandidates = []
-            aiAdditionalSuggestions = []
-            didClassify = false
-            notes = ""
-        } catch {
-            self.error = "Upload failed: \(error.localizedDescription)"
+        guard let sightingID = UploadManager.shared.enqueue(
+            kind: .photo, data: data,
+            latitude: location.coordinate.latitude, longitude: location.coordinate.longitude,
+            notes: notes.isEmpty ? nil : notes,
+            aiSpecies: aiSuggestion?.species, aiConfidence: aiSuggestion.map { Double($0.confidence) },
+            extras: aiAdditionalSuggestions.map { .init(species: $0.species, confidence: $0.confidence) },
+            aiAnalyzed: false
+        ) else {
+            error = "Couldn't save this sighting to send. Check that you're signed in and that your phone has free space."
+            return
         }
-        isUploading = false
+        lastUploadedSightingID = sightingID
+        lastAISuggestion = aiSuggestion
+        lastAdditionalSuggestions = aiAdditionalSuggestions
+        uploadSuccess = true
+        capturedImage = nil
+        aiSuggestion = nil
+        aiCandidates = []
+        aiAdditionalSuggestions = []
+        didClassify = false
+        notes = ""
     }
 
-    private func saveImageToTemp(data: Data) -> URL? {
-        let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("pending_uploads", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let url = dir.appendingPathComponent("\(UUID().uuidString).jpg")
-        do {
-            try data.write(to: url, options: .atomic)
-            return url
-        } catch {
-            print("[CameraViewModel] Failed to save pending image: \(error)")
-            return nil
-        }
-    }
 
     // CLLocationManagerDelegate
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {

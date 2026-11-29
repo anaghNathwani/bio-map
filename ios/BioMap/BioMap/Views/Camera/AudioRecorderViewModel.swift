@@ -234,89 +234,40 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
             BirdCandidate(species: $0.species, confidence: Double($0.confidence))
         }
 
-        do {
-            let audioURL = try await FirebaseService.shared.uploadAudio(data, sightingID: sightingID, filename: url.lastPathComponent)
-            _ = try await FirebaseService.shared.createSighting(
-                photoURL: nil,
-                thumbnailURL: nil,
-                audioURL: audioURL,
-                mediaType: "audio",
-                latitude: location.coordinate.latitude,
-                longitude: location.coordinate.longitude,
-                notes: notes.isEmpty ? nil : notes,
-                aiSpecies: top?.species,
-                aiConfidence: top.map { Double($0.confidence) },
-                aiAdditionalSpecies: Array(extras),
-                aiAnalyzed: detections != nil
-            )
-            notes = ""
-            hasRecording = false
-            recordingURL = nil
-            recordingSeconds = 0
-            clearIdentification()
-            lastUploadedSightingID = sightingID
-            if let detections {
-                aiAdditionalSuggestions = Array(extras)
-                aiConfidence = top.map { Double($0.confidence) }
-                noBirdDetected = detections.isEmpty
-                if let top {
-                    aiSuggestion = top.species      // the view's onChange presents the AI review card
-                } else {
-                    uploadSuccess = true
-                }
+        guard let sightingID = UploadManager.shared.enqueue(
+            kind: .audio, data: data, audioFilename: url.lastPathComponent,
+            latitude: location.coordinate.latitude, longitude: location.coordinate.longitude,
+            notes: notes.isEmpty ? nil : notes,
+            aiSpecies: top?.species, aiConfidence: top.map { Double($0.confidence) },
+            extras: extras.map { .init(species: $0.species, confidence: $0.confidence) },
+            aiAnalyzed: detections != nil
+        ) else {
+            self.error = "Couldn't save this recording to send. Check that you're signed in and that your phone has free space."
+            isUploading = false
+            return
+        }
+        try? FileManager.default.removeItem(at: url)     // the queue keeps its own copy
+        notes = ""
+        hasRecording = false
+        recordingURL = nil
+        recordingSeconds = 0
+        clearIdentification()
+        lastUploadedSightingID = sightingID
+        if let detections {
+            aiAdditionalSuggestions = Array(extras)
+            aiConfidence = top.map { Double($0.confidence) }
+            noBirdDetected = detections.isEmpty
+            if let top {
+                aiSuggestion = top.species      // the view's onChange presents the AI review card
             } else {
-                startAnalyzing(sightingID: sightingID)
+                uploadSuccess = true
             }
-        } catch {
-            self.error = "Upload failed: \(error.localizedDescription)"
+        } else {
+            // Couldn't identify on this device: the scheduled server job fills it in later. Nothing to wait for here.
+            analysisTimedOut = true
+            uploadSuccess = true
         }
         isUploading = false
-    }
-
-    /// Listens for the self-hosted BirdNET watcher (ml_pipeline/live_poll.py) to
-    /// populate this sighting's AI suggestion. Falls back to a plain success state
-    /// if nothing arrives within the timeout (e.g. the watcher isn't running) —
-    /// the sighting is still saved and can be annotated manually later.
-    private func startAnalyzing(sightingID: String) {
-        isAnalyzing = true
-        analysisTimedOut = false
-        aiSuggestion = nil
-        aiConfidence = nil
-        aiAdditionalSuggestions = []
-
-        sightingListener?.remove()
-        sightingListener = FirebaseService.shared.db.collection("sightings").document(sightingID)
-            .addSnapshotListener { [weak self] snapshot, _ in
-                guard let self, let data = snapshot?.data(),
-                      let species = data["aiSpeciesSuggestion"] as? String else { return }
-                Task { @MainActor in
-                    guard self.isAnalyzing else { return } // already resolved (e.g. timed out)
-                    self.aiSuggestion = species
-                    self.aiConfidence = data["aiConfidence"] as? Double
-                    if let extra = data["aiSpeciesSuggestions"] as? [[String: Any]] {
-                        // Drop the first entry — it's the same bird as aiSuggestion above,
-                        // already shown as the primary card; this list is the rest.
-                        self.aiAdditionalSuggestions = extra.dropFirst().compactMap { entry in
-                            guard let sp = entry["species"] as? String else { return nil }
-                            let conf = entry["confidence"] as? Double ?? 0
-                            return BirdCandidate(species: sp, confidence: conf)
-                        }
-                    }
-                    self.isAnalyzing = false
-                    self.sightingListener?.remove()
-                    self.sightingListener = nil
-                }
-            }
-
-        Task { @MainActor [weak self] in
-            try? await Task.sleep(nanoseconds: 45_000_000_000)
-            guard let self, self.isAnalyzing else { return }
-            self.isAnalyzing = false
-            self.analysisTimedOut = true
-            self.sightingListener?.remove()
-            self.sightingListener = nil
-            self.uploadSuccess = true
-        }
     }
 
     /// Throws away the current take (file included) so a fresh one can be recorded.
