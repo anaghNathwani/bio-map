@@ -85,6 +85,36 @@ def fetch_unnotified_feedback(db):
     return pending
 
 
+def fetch_unnotified_reports(db):
+    docs = list(db.collection("reports").stream())
+    pending = [d for d in docs if not d.to_dict().get("notified")]
+    pending.sort(key=lambda d: d.to_dict().get("createdAt") or 0)
+    return pending
+
+
+def render_reports_email(items):
+    lines_text = []
+    blocks_html = []
+    for doc in items:
+        d = doc.to_dict()
+        what = f"{d.get('targetType', 'sighting')} {d.get('annotationId') or ''}".strip()
+        target = d.get("targetUsername") or d.get("targetUserId", "unknown")
+        who = d.get("reporterName") or d.get("reporterId", "unknown")
+        head = f"{d.get('reason', 'other')}: {what} by {target} (sighting {d.get('sightingId', '?')}), reported by {who}, v{d.get('appVersion', '?')}"
+        detail = d.get("details", "")
+        lines_text.append(f"{head}\n{detail}\n")
+        blocks_html.append(
+            f"<p style='margin:0 0 4px'><b>{escape(d.get('reason', 'other'))}</b>: {escape(what)} by {escape(target)} "
+            f"<span style='color:#6b6255'>(sighting {escape(d.get('sightingId', '?'))}, reported by {escape(who)}, v{escape(d.get('appVersion', '?'))})</span></p>"
+            f"<p style='margin:0 0 18px;white-space:pre-wrap'>{escape(detail)}</p>"
+        )
+    count = len(items)
+    subject = f"{count} new BioMap report" + ("" if count == 1 else "s") + " to review"
+    text = f"{count} new report(s). Review them in the Firebase console (Firestore > reports) and remove content that breaks the Terms:\n\n" + "\n".join(lines_text)
+    html = "<div style='font-family:sans-serif'>" + "".join(blocks_html) + "</div>"
+    return subject, text, html
+
+
 def render_feedback_email(items):
     lines_text = []
     blocks_html = []
@@ -198,6 +228,7 @@ def main():
     db = get_db(args.service_account)
     pending = fetch_unnotified(db)
     feedback = fetch_unnotified_feedback(db)
+    reports = fetch_unnotified_reports(db)
     new_users, total_users, newest_ms, first_run = fetch_new_users(db)
     state_ref = db.collection(STATE_DOC[0]).document(STATE_DOC[1])
 
@@ -216,8 +247,8 @@ def main():
         if not args.dry_run:
             state_ref.set({"lastCreatedMs": newest_ms})
 
-    if not pending and not feedback and not new_users:
-        print("No new waitlist signups, feedback or accounts.")
+    if not pending and not feedback and not reports and not new_users:
+        print("No new waitlist signups, feedback, reports or accounts.")
         return
 
     if not args.dry_run and not args.resend_api_key:
@@ -239,6 +270,8 @@ def main():
         batches.append((render_email(pending), lambda: mark(pending)))
     if feedback:
         batches.append((render_feedback_email(feedback), lambda: mark(feedback)))
+    if reports:
+        batches.append((render_reports_email(reports), lambda: mark(reports)))
     if new_users:
         batches.append((render_users_email(new_users, total_users, args.tester_cap),
                         lambda: state_ref.set({"lastCreatedMs": newest_ms})))
