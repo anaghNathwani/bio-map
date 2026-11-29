@@ -15,6 +15,7 @@ struct ProfileView: View {
     @State private var showLogoutConfirm = false
     @State private var safariURL: URL?
     @State private var showFeedback = false
+    @State private var showDeleteAccount = false
 
     var body: some View {
         let c = ThemeColors(scheme: scheme)
@@ -110,6 +111,13 @@ struct ProfileView: View {
 
                 // MARK: - Feedback
                 Section {
+                    NavigationLink {
+                        BlockedUsersView()
+                    } label: {
+                        Label("Blocked users", systemImage: "person.crop.circle.badge.xmark")
+                    }
+                    .listRowBackground(c.bg)
+
                     Button {
                         showFeedback = true
                     } label: {
@@ -147,11 +155,21 @@ struct ProfileView: View {
                         Label("Sign Out", systemImage: "rectangle.portrait.and.arrow.right")
                     }
                     .listRowBackground(c.bg)
+
+                    Button(role: .destructive) {
+                        showDeleteAccount = true
+                    } label: {
+                        Label("Delete Account", systemImage: "trash")
+                    }
+                    .listRowBackground(c.bg)
                 }
             }
             .scrollContentBackground(.hidden)
             .background(c.bg)
             .navigationTitle("Profile")
+            .sheet(isPresented: $showDeleteAccount) {
+                DeleteAccountView().environmentObject(env)
+            }
             .sheet(isPresented: $isEditingUsername) {
                 editUsernameSheet
             }
