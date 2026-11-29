@@ -49,6 +49,9 @@ struct SightingDetail: Identifiable {
     var audioURL: String?
     var mediaType: String
     var notes: String?
+    /// Who posted it (for reporting and hiding).
+    var userId: String = ""
+    var username: String?
     var aiSpeciesSuggestion: String?
     var aiConfidence: Double?
     /// Species detected beyond the primary aiSpeciesSuggestion (BirdNET can

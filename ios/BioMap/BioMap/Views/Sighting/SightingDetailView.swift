@@ -13,6 +13,7 @@ struct SightingDetailView: View {
     @State private var detail: SightingDetail?
     @State private var isLoading = true
     @State private var showAnnotate = false
+    @State private var reportTarget: ReportTarget?
     @State private var showBirdInfo = false
     @State private var locationName: String?
     @StateObject private var playback = AudioPlayback()
@@ -40,6 +41,13 @@ struct SightingDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
+                if let detail, !detail.userId.isEmpty, detail.userId != FirebaseService.shared.currentUID {
+                    Menu {
+                        Button(role: .destructive) {
+                            reportTarget = ReportTarget(sightingID: detail.id, annotationID: nil, userID: detail.userId, username: detail.username)
+                        } label: { Label("Report this sighting", systemImage: "flag") }
+                    } label: { Label("More", systemImage: "ellipsis.circle") }
+                }
                 Button {
                     saved.toggle(sightingID)
                 } label: {
@@ -53,6 +61,9 @@ struct SightingDetailView: View {
                 }
                 .disabled(detail == nil)
             }
+        }
+        .sheet(item: $reportTarget) { target in
+            ReportSheet(target: target)
         }
         .sheet(isPresented: $showAnnotate) {
             if let detail {
@@ -288,6 +299,16 @@ struct SightingDetailView: View {
                     }
                     Spacer()
                     confidenceBadge(ann.confidence)
+                    if let annID = ann.id, ann.userId != FirebaseService.shared.currentUID, let sightingID = detail?.id {
+                        Menu {
+                            Button(role: .destructive) {
+                                reportTarget = ReportTarget(sightingID: sightingID, annotationID: annID, userID: ann.userId, username: ann.username)
+                            } label: { Label("Report this annotation", systemImage: "flag") }
+                        } label: {
+                            Image(systemName: "ellipsis").font(.system(size: 14)).foregroundStyle(c.fgSoft).frame(width: 28, height: 28)
+                        }
+                        .accessibilityLabel("More options")
+                    }
                 }
                 if let behavior = ann.behavior {
                     Label(behavior, systemImage: "binoculars")
