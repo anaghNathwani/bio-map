@@ -54,6 +54,7 @@ struct ContentView: View {
                 .tag(Tab.profile)
         }
         .tint(c.accent)
+        .overlay(alignment: .bottom) { UploadStatusPill().padding(.bottom, 60) }
         .fullScreenCover(isPresented: $needsTerms) {
             if let uid = env.user?.uid {
                 TermsAcceptanceView(uid: uid) { needsTerms = false }
