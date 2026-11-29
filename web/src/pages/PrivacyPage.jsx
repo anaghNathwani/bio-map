@@ -15,6 +15,8 @@ const ROWS = [
     'Photo and sound identification run on your phone. A photo or recording only leaves your device when you choose to submit the sighting.'],
   ['Your location',
     'The app asks for location permission to pin a sighting and to narrow audio identification to species found near you. It is stored with the sighting you submit.'],
+  ['Deleting your data',
+    'In the app, Profile, then Delete Account, removes your account, the sightings you posted and the annotations you wrote. Feedback you sent us is not publicly visible and may be kept. Copies already given to research partners or merged into aggregated datasets are not recalled.'],
   ['Where data is stored',
     'Accounts and sightings are stored with Google Firebase (Authentication and Firestore).'],
 ]
@@ -25,7 +27,7 @@ export default function PrivacyPage() {
       meta="/privacy"
       icon={ShieldCheck}
       title="Privacy notice"
-      intro="A plain-language summary of what BioMap handles. Last updated September 2026."
+      intro="A plain-language summary of what BioMap handles. Last updated November 2026."
     >
       {ROWS.map(([title, body]) => (
         <section key={title} className="static-page-card">
