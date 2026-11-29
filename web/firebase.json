@@ -102,6 +102,10 @@
         "destination": "/privacy.html"
       },
       {
+        "source": "/support",
+        "destination": "/support.html"
+      },
+      {
         "source": "/bird-sound-identification",
         "destination": "/bird-sound-identification.html"
       },

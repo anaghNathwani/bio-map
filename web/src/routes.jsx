@@ -9,6 +9,7 @@ import HowItWorksPage from './pages/HowItWorksPage.jsx'
 import FaqPage from './pages/FaqPage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import PrivacyPage from './pages/PrivacyPage.jsx'
+import SupportPage from './pages/SupportPage.jsx'
 import SoundIdPage from './pages/SoundIdPage.jsx'
 import PhotoIdPage from './pages/PhotoIdPage.jsx'
 import BlogIndexPage from './pages/BlogIndexPage.jsx'
@@ -34,6 +35,7 @@ export default function AppRoutes() {
       <Route path="/faq" element={<FaqPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/support" element={<SupportPage />} />
       <Route path="/bird-sound-identification" element={<SoundIdPage />} />
       <Route path="/bird-photo-identification" element={<PhotoIdPage />} />
       <Route path="/blog" element={<BlogIndexPage />} />

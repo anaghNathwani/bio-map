@@ -154,6 +154,17 @@ export const ROUTES = [
     footerLabel: 'Privacy',
   },
   {
+    path: '/support',
+    title: 'Support | BioMap',
+    description:
+      'Get help with BioMap: contact us, report a bug, report a user or sighting, request deletion of your account or data, and find the install guide.',
+    changefreq: 'yearly',
+    priority: 0.4,
+    prerender: true,
+    breadcrumb: 'Support',
+    footerLabel: 'Support',
+  },
+  {
     path: '/bird-sound-identification',
     title: 'Identify Birds by Sound: On-Device BirdNET | BioMap',
     description:
@@ -229,7 +240,8 @@ export const RELATED = {
   '/how-it-works': ['/bird-photo-identification', '/bird-sound-identification', '/faq'],
   '/faq': ['/how-it-works', '/privacy', '/about'],
   '/about': ['/how-it-works', '/citizen-science', '/community'],
-  '/privacy': ['/terms', '/faq'],
+  '/privacy': ['/terms', '/faq', '/support'],
+  '/support': ['/faq', '/privacy', '/terms'],
   '/bird-sound-identification': ['/bird-photo-identification', '/how-it-works', '/community'],
   '/bird-photo-identification': ['/bird-sound-identification', '/ai', '/how-it-works'],
 }
