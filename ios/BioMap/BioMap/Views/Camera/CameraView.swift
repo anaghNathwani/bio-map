@@ -194,7 +194,6 @@ struct CameraView: View {
                 }
                 .buttonStyle(PillButtonStyle())
                 .padding(.horizontal)
-                .animation(.easeInOut(duration: 0.2), value: vm.isUploading)
             }
         }
     }
