@@ -351,6 +351,13 @@ extension FirebaseService {
         let extras = item.extras.map { BirdCandidate(species: $0.species, confidence: $0.confidence) }
         switch item.kind {
         case .photo:
+            var species = item.aiSpecies, confidence = item.aiConfidence
+            // Submitted in a hurry, before on-device identification finished: run it now.
+            if species == nil, !item.aiAnalyzed, let image = UIImage(data: data),
+               let top = await BirdClassifier.shared.classifyTopN(image: image, count: 1).first {
+                species = top.species
+                confidence = Double(top.confidence)
+            }
             let (photoURL, thumb) = try await uploadImage(data, sightingID: item.id)
             _ = try await createSighting(id: item.id, photoURL: photoURL, thumbnailURL: thumb, audioURL: nil, mediaType: "photo",
                                          latitude: item.latitude, longitude: item.longitude, notes: item.notes,
