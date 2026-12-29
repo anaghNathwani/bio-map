@@ -6,7 +6,6 @@ struct AudioRecorderView: View {
     @StateObject private var vm = AudioRecorderViewModel()
     @StateObject private var playback = AudioPlayback()
     @State private var showFileImporter = false
-    @State private var showAIReview = false
     @State private var showAnnotate = false
     @State private var pendingVerdict: AIVerdict?
 
