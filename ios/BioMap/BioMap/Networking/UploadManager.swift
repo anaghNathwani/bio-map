@@ -72,7 +72,7 @@ final class UploadManager: ObservableObject {
     private let directory: URL
     private let currentUserID: () -> String?
     private let perform: (QueuedUpload, Data) async throws -> Void
-    private let submitAnnotation: (String, QueuedUpload.Annotation) async -> Void
+    private let submitAnnotation: (String, QueuedUpload.Annotation) async throws -> Void
     private let retryDelay: (Int) -> TimeInterval
     private var running = false
     private var retryTask: Task<Void, Never>?
