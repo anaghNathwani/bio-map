@@ -75,7 +75,11 @@ struct LiveScopeView: View {
             }
             if scope.status == .denied || scope.status == .unavailable { problem }
         }
-        .simultaneousGesture(MagnifyGesture().onChanged { controls.pinchChanged(scale: $0.magnification) }.onEnded { _ in controls.pinchEnded() })
+        .simultaneousGesture(MagnifyGesture()
+            .updating($isPinching) { _, state, _ in state = true }
+            .onChanged { controls.pinchChanged(scale: $0.magnification) })
+        // GestureState resets on cancellation as well as on end, so an interrupted pinch can't leave zoom state behind.
+        .onChange(of: isPinching) { _, active in if !active { controls.pinchEnded() } }
         .simultaneousGesture(DragGesture(minimumDistance: 8).onChanged { controls.dragExposure(translationY: $0.translation.height) }.onEnded { _ in controls.dragEnded() })
         .statusBarHidden()
         .onAppear { scope.start(); UIApplication.shared.isIdleTimerDisabled = true }
