@@ -54,7 +54,8 @@ struct ContentView: View {
                 .tag(Tab.profile)
         }
         .tint(c.accent)
-        .overlay(alignment: .bottom) { UploadStatusPill().padding(.bottom, 60) }
+        // Just above the tab bar; on the map, above its "sightings in view" badge too.
+        .overlay(alignment: .bottom) { UploadStatusPill().padding(.bottom, tab == .map ? 104 : 60) }
         .fullScreenCover(isPresented: $needsTerms) {
             if let uid = env.user?.uid {
                 TermsAcceptanceView(uid: uid) { needsTerms = false }
