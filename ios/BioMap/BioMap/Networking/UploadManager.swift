@@ -140,6 +140,8 @@ final class UploadManager: ObservableObject {
     /// when the sighting is already uploaded (or was never queued), meaning the caller should send it straight away.
     func deferAnnotation(sightingID: String, _ annotation: QueuedUpload.Annotation) -> Bool {
         guard let i = items.firstIndex(where: { $0.id == sightingID }) else { return false }
+        var annotation = annotation
+        if annotation.id == nil { annotation.id = UUID().uuidString }
         items[i].annotations.append(annotation)
         save()
         return true
