@@ -1,5 +1,14 @@
 import SwiftUI
 
+/// Screens whose own controls sit where the pill would (the full-screen camera's shutter) hide it while they are visible.
+@MainActor
+final class UploadPillVisibility: ObservableObject {
+    static let shared = UploadPillVisibility()
+    @Published private(set) var hiders = 0
+    func hide() { hiders += 1 }
+    func show() { hiders = max(0, hiders - 1) }
+}
+
 /// A small pill above the tab bar, on every tab, while sightings are waiting to send. Tap it to see the queue.
 struct UploadStatusPill: View {
     @Environment(\.colorScheme) private var scheme
