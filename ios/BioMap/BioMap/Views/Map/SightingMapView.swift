@@ -75,6 +75,8 @@ struct SightingMapView: View {
                         prompt: "Search species, notes, users or places")
             .searchSuggestions { searchSuggestions }
             .task(id: searchText) { await refreshPlaceResults() }
+            // Hiding someone (from a report) removes their pins at once, not at the next fetch.
+            .onReceive(BlockedUsers.shared.$users) { hidden in vm.sightings.removeAll { hidden[$0.userId] != nil } }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
