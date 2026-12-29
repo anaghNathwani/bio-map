@@ -45,6 +45,10 @@ extension FirebaseService {
         guard let user = Auth.auth().currentUser else { throw AppError.notLoggedIn }
         let uid = user.uid
 
+        // Nothing may upload once deletion starts, or it would outlive the account.
+        await progress("Stopping uploads…")
+        await UploadManager.shared.clearForAccountDeletion(uid: uid)
+
         await progress("Deleting your sightings…")
         let sightings = try await db.collection("sightings").whereField("userId", isEqualTo: uid).getDocuments()
         for sighting in sightings.documents {
