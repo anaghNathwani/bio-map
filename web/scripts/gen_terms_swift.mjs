@@ -8,7 +8,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const { TERMS_VERSION, TERMS_UPDATED, TERMS_INTRO, TERMS_SECTIONS } = await import(pathToFileURL(path.join(root, 'src/content/terms.js')).href)
 const out = path.resolve(root, '../ios/BioMap/BioMap/Views/Onboarding/TermsText.swift')
 
-const q = s => JSON.stringify(s)   // JSON string literals are valid Swift string literals for this text
+// A Swift string literal. Not JSON.stringify: JSON's \\b, \\f and \\u00XX escapes are not valid Swift.
+const q = s => '"' + [...s].map(ch => {
+  if (ch === '\\') return '\\\\'
+  if (ch === '"') return '\\"'
+  if (ch === '\n') return '\\n'
+  if (ch === '\r') return '\\r'
+  if (ch === '\t') return '\\t'
+  const code = ch.codePointAt(0)
+  return code < 0x20 || code === 0x7f ? `\\u{${code.toString(16)}}` : ch
+}).join('') + '"'
 const blocks = body => body.map(b => Array.isArray(b) ? `.bullets([${b.map(q).join(', ')}])` : `.paragraph(${q(b)})`).join(',\n            ')
 const sections = TERMS_SECTIONS.map(s => `        TermsSection(title: ${q(s.title)}, blocks: [\n            ${blocks(s.body)}\n        ])`).join(',\n')
 
