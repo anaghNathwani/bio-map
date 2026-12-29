@@ -21,9 +21,6 @@ struct LiveScopeView: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            // Tap anywhere that isn't a bird to focus there; drag after a tap for exposure; pinch to zoom.
-            Color.clear.contentShape(Rectangle()).ignoresSafeArea()
-                .gesture(SpatialTapGesture().onEnded { controls.focus(at: $0.location) })
             if scope.status == .running || scope.status == .starting {
                 CameraPreview(session: scope.session, controls: controls).ignoresSafeArea()
             }
