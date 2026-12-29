@@ -10,6 +10,7 @@ struct BioMapApp: App {
 
     init() {
         FirebaseApp.configure()
+        BackgroundUpload.register()
 
         // Configure Google Sign-In with Firebase client ID
         if let clientID = FirebaseApp.app()?.options.clientID {
