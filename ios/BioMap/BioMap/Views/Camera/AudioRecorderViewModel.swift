@@ -10,7 +10,6 @@ import UIKit
 final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published var isRecording = false
     @Published var isUploading = false
-    @Published var uploadSuccess = false
     @Published var error: String?
     @Published var recordingSeconds: Int = 0
     @Published var aiSuggestion: String?
