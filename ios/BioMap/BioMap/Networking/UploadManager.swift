@@ -99,12 +99,7 @@ final class UploadManager: ObservableObject {
         load()
         guard watchNetworkAndAuth else { return }
         monitor.pathUpdateHandler = { [weak self] path in
-            Task { @MainActor in
-                guard let self else { return }
-                let was = self.isOnline
-                self.isOnline = path.status == .satisfied
-                if self.isOnline && !was { self.resume() }
-            }
+            Task { @MainActor in self?.setOnline(path.status == .satisfied) }
         }
         monitor.start(queue: DispatchQueue(label: "biomap.uploadmonitor"))
         authHandle = Auth.auth().addStateDidChangeListener { [weak self] _, _ in Task { @MainActor in self?.resume() } }
