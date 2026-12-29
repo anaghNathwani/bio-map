@@ -51,6 +51,10 @@
 	<string>BioMap records bird calls to identify species by sound.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>BioMap can use photos from your library to report sightings.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>processing</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 </dict>
