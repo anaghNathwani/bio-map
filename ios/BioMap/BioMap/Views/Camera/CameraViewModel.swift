@@ -21,8 +21,6 @@ final class CameraViewModel: NSObject, ObservableObject, CLLocationManagerDelega
     /// instead of both looking like silence.
     @Published var didClassify = false
     @Published var notes = ""
-    @Published var isUploading = false
-    @Published var uploadSuccess = false
     @Published var error: String?
     /// Snapshot of the sighting + AI suggestion taken right before upload() clears
     /// state, so the post-upload AI review card has something to show.
