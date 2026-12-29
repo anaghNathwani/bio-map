@@ -122,7 +122,6 @@ final class CameraViewModel: NSObject, ObservableObject, CLLocationManagerDelega
         lastUploadedSightingID = sightingID
         lastAISuggestion = aiSuggestion
         lastAdditionalSuggestions = aiAdditionalSuggestions
-        uploadSuccess = true
         capturedImage = nil
         aiSuggestion = nil
         aiCandidates = []
