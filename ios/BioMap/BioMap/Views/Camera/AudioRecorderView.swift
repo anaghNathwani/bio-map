@@ -91,19 +91,6 @@ struct AudioRecorderView: View {
         }
     }
 
-    private func aiReviewSheet(species: String, confidence: Double) -> some View {
-        VStack {
-            Spacer()
-            AIPredictionCard(species: species, confidence: confidence) { verdict in
-                pendingVerdict = verdict
-                showAIReview = false
-                showAnnotate = true
-            }
-            Spacer()
-        }
-        .presentationDetents([.medium])
-    }
-
     /// What BirdNET made of the take, shown before submitting — mirrors the
     /// photo screen's on-device suggestions panel.
     @ViewBuilder
