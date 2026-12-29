@@ -20,6 +20,7 @@ struct UploadStatusPill: View {
     private enum Content { case uploading(Int), waiting(Int, offline: Bool), failed(Int), done }
 
     private var content: Content? {
+        if visibility.hiders > 0 { return nil }
         let mine = manager.mine
         let active = mine.filter { $0.state != .failed }
         if mine.contains(where: { $0.state == .uploading }) { return .uploading(active.count) }
