@@ -203,7 +203,8 @@ final class FirebaseService {
             "latitude": latitude,
             "longitude": longitude,
             "annotationCount": 0,
-            "createdAt": Timestamp(),
+            // When the bird was seen: a queued sighting can upload hours later, so the queue passes the capture time.
+            "createdAt": Timestamp(date: observedAt ?? Date()),
         ]
         if let v = photoURL { data["photoURL"] = v }
         if let v = thumbnailURL { data["thumbnailURL"] = v }
