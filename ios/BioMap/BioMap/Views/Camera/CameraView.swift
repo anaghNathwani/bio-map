@@ -472,6 +472,11 @@ final class LiveCameraVC: UIViewController, AVCapturePhotoCaptureDelegate, UIGes
         DispatchQueue.global(qos: .userInitiated).async { self.session.startRunning() }
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        UploadPillVisibility.shared.hide()       // the upload pill would sit over the shutter
+    }
+
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         DispatchQueue.global(qos: .userInitiated).async { self.session.stopRunning() }
