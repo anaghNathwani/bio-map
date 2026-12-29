@@ -91,6 +91,10 @@ struct LiveScopeView: View {
     private func tag(for bird: LiveBird, rect: CGRect, selected: Bool, in size: CGSize) -> some View {
         let name = bird.species?.uppercased() ?? "SCANNING…"
         let text = selected && bird.species != nil ? "> \(name)  \(Int(bird.confidence * 100))%" : "> \(name)"
+        // Monospaced, so the width follows from the character count (about 0.62 em per glyph, plus the padding).
+        let fontSize: CGFloat = selected ? 13 : 11
+        let width = CGFloat(text.count) * fontSize * 0.62 + 14
+        let x = min(max(rect.minX + width / 2, width / 2 + 4), size.width - width / 2 - 4)
         return Text(text)
             .font(.system(size: selected ? 13 : 11, weight: .bold, design: .monospaced))
             .foregroundStyle(Self.green)
