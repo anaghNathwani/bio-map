@@ -29,6 +29,16 @@ struct CameraView: View {
 
                 captureButtons
 
+                // Optional and in the page, not a popup: take the next photo at any time and it goes away.
+                if vm.capturedImage == nil, let suggestion = vm.lastAISuggestion, vm.lastUploadedSightingID != nil {
+                    AIPredictionCard(species: suggestion.species, confidence: Double(suggestion.confidence)) { verdict in
+                        pendingVerdict = verdict
+                        showAnnotate = true
+                    }
+                    .padding(.horizontal)
+                    .id(vm.lastUploadedSightingID)
+                }
+
                 if let sightingID = vm.lastUploadedSightingID, !vm.lastAdditionalSuggestions.isEmpty {
                     AdditionalBirdsSection(sightingID: sightingID, candidates: vm.lastAdditionalSuggestions)
                 }
