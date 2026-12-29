@@ -77,30 +77,7 @@ struct AudioRecorderView: View {
                 vm.error = "Couldn't open that file: \(error.localizedDescription)"
             }
         }
-        .onChange(of: vm.aiSuggestion) { _, species in
-            guard species != nil, !vm.isAnalyzing else { return }
-            showAIReview = true
-        }
-        .alert("Sound Submitted!", isPresented: $vm.uploadSuccess) {
-            Button("Great!") { vm.reset() }
-        } message: {
-            if vm.noBirdDetected {
-                Text("Your recording has been added to the map. The on-device model didn't hear a bird clearly enough to name one — you can still add your own ID from the sighting.")
-            } else {
-                Text("Your recording has been added to the map. Identification couldn't run on this device, so our server will fill it in the next time it processes recordings (that can take a few hours) — or add your own ID from the sighting.")
-            }
-        }
-        .sheet(isPresented: $showBirdInfo) {
-            if let species = vm.aiSuggestion {
-                BirdInfoView(species: species)
-            }
-        }
-        .sheet(isPresented: $showAIReview) {
-            if let species = vm.aiSuggestion {
-                aiReviewSheet(species: species, confidence: vm.aiConfidence ?? 0.5)
-            }
-        }
-        .sheet(isPresented: $showAnnotate, onDismiss: { vm.reset() }) {
+        .sheet(isPresented: $showAnnotate) {
             if let sightingID = vm.lastUploadedSightingID {
                 AnnotationView(
                     sightingID: sightingID,
