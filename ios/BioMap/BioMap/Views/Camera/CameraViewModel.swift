@@ -114,7 +114,7 @@ final class CameraViewModel: NSObject, ObservableObject, CLLocationManagerDelega
             notes: notes.isEmpty ? nil : notes,
             aiSpecies: aiSuggestion?.species, aiConfidence: aiSuggestion.map { Double($0.confidence) },
             extras: aiAdditionalSuggestions.map { .init(species: $0.species, confidence: $0.confidence) },
-            aiAnalyzed: false
+            aiAnalyzed: didClassify        // false: submitted before identification finished, so the queue runs it
         ) else {
             error = "Couldn't save this sighting to send. Check that you're signed in and that your phone has free space."
             return
