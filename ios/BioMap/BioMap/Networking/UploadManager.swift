@@ -11,6 +11,9 @@ struct QueuedUpload: Codable, Identifiable, Equatable {
     struct Extra: Codable, Equatable { let species: String; let confidence: Double }
     /// An annotation the person wrote (for example the AI review) before the sighting finished uploading.
     struct Annotation: Codable, Equatable {
+        /// Firestore document id, fixed when queued so a retry can't post it twice. Optional so queues saved by older builds
+        /// still load.
+        var id: String?
         let species: String
         let confidence: Double
         let behavior: String?
