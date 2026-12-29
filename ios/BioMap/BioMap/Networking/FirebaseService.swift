@@ -339,8 +339,11 @@ final class FirebaseService {
         if let v = agePlumage { data["agePlumage"] = v }
         if let v = reviewOfAI { data["reviewOfAI"] = v }
 
-        try await db.collection("sightings").document(sightingID)
-            .collection("annotations").addDocument(data: data)
+        if let documentID {
+            try await annotations.document(documentID).setData(data)
+        } else {
+            try await annotations.addDocument(data: data)
+        }
 
         // Update annotation count + top species on sighting (best-effort).
         // An "unsure" review carries no species — leave topSpecies as-is rather
