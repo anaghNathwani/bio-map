@@ -163,19 +163,6 @@ struct AudioRecorderView: View {
         }
     }
 
-    private var analyzingSection: some View {
-        let c = ThemeColors(scheme: scheme)
-        return HStack(spacing: 10) {
-            ProgressView().tint(c.accent)
-            Text("Analyzing your recording…")
-                .font(Theme.sans(14))
-                .foregroundStyle(c.fgSoft)
-        }
-        .padding(14)
-        .background(c.bgRaised, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .padding(.horizontal)
-    }
-
     private var waveformSection: some View {
         let c = ThemeColors(scheme: scheme)
         return ZStack {
