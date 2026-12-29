@@ -81,7 +81,7 @@ struct AudioRecorderView: View {
             if let sightingID = vm.lastUploadedSightingID {
                 AnnotationView(
                     sightingID: sightingID,
-                    initialSpecies: pendingVerdict == .confirmed ? (vm.aiSuggestion ?? "") : "",
+                    initialSpecies: pendingVerdict == .confirmed ? (vm.lastSuggestion?.species ?? "") : "",
                     initialConfidence: pendingVerdict == .confirmed ? 0.95 : 0.6,
                     reviewOfAI: pendingVerdict?.reviewOfAI
                 ) {
