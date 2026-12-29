@@ -11,7 +11,6 @@ struct CameraView: View {
     @State private var showLiveScope = false
     @State private var showBirdInfo = false
     @State private var visionCandidates: [VisionCandidate] = []
-    @State private var showAIReview = false
     @State private var showAnnotate = false
     @State private var showPlainSuccess = false
     @State private var pendingVerdict: AIVerdict?
