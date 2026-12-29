@@ -5,7 +5,6 @@ struct AudioRecorderView: View {
     @Environment(\.colorScheme) private var scheme
     @StateObject private var vm = AudioRecorderViewModel()
     @StateObject private var playback = AudioPlayback()
-    @State private var showBirdInfo = false
     @State private var showFileImporter = false
     @State private var showAIReview = false
     @State private var showAnnotate = false
