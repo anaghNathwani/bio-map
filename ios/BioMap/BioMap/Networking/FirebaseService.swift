@@ -189,7 +189,8 @@ final class FirebaseService {
         aiSpecies: String?,
         aiConfidence: Double?,
         aiAdditionalSpecies: [BirdCandidate] = [],
-        aiAnalyzed: Bool = false
+        aiAnalyzed: Bool = false,
+        observedAt: Date? = nil
     ) async throws -> String {
         guard let uid = currentUID else { throw AppError.notLoggedIn }
         let username = await fetchUsername() ?? "unknown"
