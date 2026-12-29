@@ -102,7 +102,7 @@ struct LiveScopeView: View {
             .background(Color.black.opacity(0.82))
             .overlay(Rectangle().strokeBorder(Self.green.opacity(selected ? 1 : 0.6), lineWidth: 1))
             .fixedSize()
-            .position(x: min(max(rect.minX + 4, 0) + 70, size.width - 70), y: rect.minY > 40 ? rect.minY - 14 : rect.minY + 16)
+            .position(x: x, y: rect.minY > 40 ? rect.minY - 14 : rect.minY + 16)
             .allowsHitTesting(false)
     }
 
