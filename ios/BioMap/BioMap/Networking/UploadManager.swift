@@ -270,7 +270,6 @@ final class UploadManager: ObservableObject {
                 save()
             } catch {
                 guard let j = items.firstIndex(where: { $0.id == item.id }) else { continue }
-                items[j].attempts += 1
                 items[j].lastError = error.localizedDescription
                 if Self.isPermanent(error) || items[j].attempts >= Self.maxAttempts {
                     items[j].state = .failed
