@@ -263,17 +263,10 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
         importNotice = nil
     }
 
-    func reset() {
-        noBirdDetected = false
-        importNotice = nil
-        stopRecording()
-        clearIdentification()
-        sightingListener?.remove()
-        sightingListener = nil
-        recordingURL = nil
-        recordingSeconds = 0
-        aiSuggestion = nil
-        aiConfidence = nil
+    /// Drops the previous submission's review card and extra birds when a new take begins.
+    private func clearLastSubmission() {
+        lastUploadedSightingID = nil
+        lastSuggestion = nil
         aiAdditionalSuggestions = []
         error = nil
         uploadSuccess = false
