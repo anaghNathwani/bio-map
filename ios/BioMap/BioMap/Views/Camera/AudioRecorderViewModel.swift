@@ -46,7 +46,6 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
     private var recorder: AVAudioRecorder?
     private var meterTimer: Timer?
     private var countTimer: Timer?
-    private var sightingListener: ListenerRegistration?
     private(set) var recordingURL: URL?
     private let locationManager = CLLocationManager()
     private(set) var lastLocation: CLLocation?
