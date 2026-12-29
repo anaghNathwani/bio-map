@@ -218,6 +218,18 @@ final class UploadManager: ObservableObject {
         Task { await run() }
     }
 
+    /// The background time iOS grants for one run. Ending it is idempotent: the expiry handler and the end of the run
+    /// can both call `end()` without ending the same task twice.
+    private final class BackgroundWindow {
+        var id = UIBackgroundTaskIdentifier.invalid
+        var expired = false
+        func end() {
+            guard id != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(id)
+            id = .invalid
+        }
+    }
+
     private func run() async {
         var background = UIBackgroundTaskIdentifier.invalid
         background = UIApplication.shared.beginBackgroundTask(withName: "biomap.upload") { [weak self] in
