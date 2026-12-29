@@ -193,7 +193,8 @@ final class FirebaseService {
         observedAt: Date? = nil
     ) async throws -> String {
         guard let uid = currentUID else { throw AppError.notLoggedIn }
-        let username = await fetchUsername() ?? "unknown"
+        // The cached name covers a lookup that fails on a poor connection.
+        let username = await fetchUsername() ?? UserDefaults.standard.string(forKey: "username") ?? "unknown"
         let ref = id.map { db.collection("sightings").document($0) } ?? db.collection("sightings").document()
         var data: [String: Any] = [
             "userId": uid,
