@@ -68,20 +68,6 @@ struct CameraView: View {
                 BirdInfoView(species: species)
             }
         }
-        .onChange(of: vm.uploadSuccess) { _, success in
-            guard success else { return }
-            vm.uploadSuccess = false
-            if vm.lastAISuggestion != nil {
-                showAIReview = true
-            } else {
-                showPlainSuccess = true
-            }
-        }
-        .sheet(isPresented: $showAIReview) {
-            if let suggestion = vm.lastAISuggestion {
-                aiReviewSheet(species: suggestion.species, confidence: Double(suggestion.confidence))
-            }
-        }
         .sheet(isPresented: $showAnnotate) {
             if let sightingID = vm.lastUploadedSightingID {
                 AnnotationView(
