@@ -21,9 +21,6 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
     @Published var notes = ""
     @Published var hasRecording = false
     @Published var lastUploadedSightingID: String?
-    /// On-device BirdNET ran on the last submission and didn't hear a bird it
-    /// was confident about (as opposed to not being able to run at all).
-    @Published var noBirdDetected = false
 
     /// On-device identification of the take currently held (before submitting),
     /// run as soon as recording stops — same idea as photos, which classify the
