@@ -14,6 +14,7 @@ struct SightingDetailView: View {
     @State private var isLoading = true
     @State private var showAnnotate = false
     @State private var reportTarget: ReportTarget?
+    @Environment(\.dismiss) private var dismiss
     @State private var showBirdInfo = false
     @State private var locationName: String?
     @StateObject private var playback = AudioPlayback()
