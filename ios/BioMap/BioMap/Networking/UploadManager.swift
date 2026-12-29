@@ -243,7 +243,10 @@ final class UploadManager: ObservableObject {
             window.end()
             scheduleRetry()
         }
-        while let i = nextDueIndex() {
+        // With no signal nothing is attempted: items just wait, and the network monitor starts them again.
+        while isOnline, let i = nextDueIndex() {
+            // Out of background time: don't start another upload that would be frozen half-way; the next foreground resumes.
+            if window.expired && UIApplication.shared.applicationState == .background { break }
             items[i].state = .uploading
             let item = items[i]
             save()
