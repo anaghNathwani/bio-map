@@ -46,8 +46,14 @@ struct AudioRecorderView: View {
                 if vm.recordingURL != nil {
                     uploadSection
                 }
-                if vm.isAnalyzing {
-                    analyzingSection
+                // Optional and in the page, not a popup: start the next recording at any time and it goes away.
+                if vm.recordingURL == nil, let suggestion = vm.lastSuggestion, vm.lastUploadedSightingID != nil {
+                    AIPredictionCard(species: suggestion.species, confidence: Double(suggestion.confidence)) { verdict in
+                        pendingVerdict = verdict
+                        showAnnotate = true
+                    }
+                    .padding(.horizontal)
+                    .id(vm.lastUploadedSightingID)
                 }
                 if let sightingID = vm.lastUploadedSightingID {
                     AdditionalBirdsSection(sightingID: sightingID, candidates: vm.aiAdditionalSuggestions)
