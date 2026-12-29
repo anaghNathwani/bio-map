@@ -45,6 +45,7 @@ struct BioMapApp: App {
             .onReceive(NotificationCenter.default.publisher(for: ControlRoute.requested)) { _ in takeControlRoute() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { takeControlRoute(); UploadManager.shared.resume() }
+                if phase == .background { BackgroundUpload.scheduleIfNeeded() }
             }
             .onAppear { takeControlRoute() }
             .onOpenURL { url in
