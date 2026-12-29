@@ -95,7 +95,10 @@ extension FirebaseService {
     static func wipeLocalData(uid: String) {
         let defaults = UserDefaults.standard
         for key in ["username", "termsAccepted.\(uid)", "saved_sighting_ids", "pending_uploads"] { defaults.removeObject(forKey: key) }
-        Task { @MainActor in UploadManager.shared.removeAll(forUser: uid) }
+        Task { @MainActor in
+            UploadManager.shared.removeAll(forUser: uid)
+            BlockedUsers.shared.removeAll()      // whom this person hid is theirs, not the next account's on this phone
+        }
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         try? FileManager.default.removeItem(at: caches.appendingPathComponent("pending_uploads", isDirectory: true))
     }
