@@ -231,11 +231,12 @@ final class UploadManager: ObservableObject {
     }
 
     private func run() async {
-        var background = UIBackgroundTaskIdentifier.invalid
-        background = UIApplication.shared.beginBackgroundTask(withName: "biomap.upload") { [weak self] in
-            // Time is up: stop politely; the item stays queued and continues next time the app runs.
-            if background != .invalid { UIApplication.shared.endBackgroundTask(background) }
-            self?.running = false
+        let window = BackgroundWindow()
+        window.id = UIApplication.shared.beginBackgroundTask(withName: "biomap.upload") {
+            // Time is up. Only release the background task here: the loop is still suspended mid-upload and finishes,
+            // and clears `running`, itself when the app runs again.
+            window.expired = true
+            window.end()
         }
         defer {
             running = false
