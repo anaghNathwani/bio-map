@@ -193,7 +193,6 @@ struct CameraView: View {
                     }
                 }
                 .buttonStyle(PillButtonStyle())
-                .disabled(vm.isUploading)
                 .padding(.horizontal)
                 .animation(.easeInOut(duration: 0.2), value: vm.isUploading)
             }
