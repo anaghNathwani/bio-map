@@ -268,10 +268,5 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
         lastUploadedSightingID = nil
         lastSuggestion = nil
         aiAdditionalSuggestions = []
-        error = nil
-        uploadSuccess = false
-        hasRecording = false
-        isAnalyzing = false
-        analysisTimedOut = false
     }
 }
