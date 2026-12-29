@@ -67,6 +67,10 @@ extension FirebaseService {
             // Usually the collection-group rule or index isn't deployed. The account is still deleted, so tell the
             // operator (feedback is emailed to them) which account's annotations need removing by hand.
             annotationsRemoved = false
+            try? await submitFeedback(
+                kind: .other,
+                message: "Account deletion: the annotations this account (\(uid)) wrote on other people's sightings could not be removed automatically (\(error.localizedDescription)). Remove them with the Admin SDK, then deploy firestore.rules and firestore.indexes.json.",
+                username: await fetchUsername(), email: nil)
         }
 
         await progress("Deleting your profile…")
