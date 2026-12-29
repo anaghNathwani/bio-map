@@ -87,7 +87,7 @@ final class UploadManager: ObservableObject {
     init(directory: URL,
          currentUserID: @escaping () -> String?,
          perform: @escaping (QueuedUpload, Data) async throws -> Void,
-         submitAnnotation: @escaping (String, QueuedUpload.Annotation) async -> Void,
+         submitAnnotation: @escaping (String, QueuedUpload.Annotation) async throws -> Void,
          retryDelay: @escaping (Int) -> TimeInterval = { min(300, 5 * pow(2, Double($0 - 1))) },
          watchNetworkAndAuth: Bool = true) {
         self.directory = directory
