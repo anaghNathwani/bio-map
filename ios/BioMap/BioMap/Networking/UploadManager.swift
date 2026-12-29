@@ -361,7 +361,8 @@ extension FirebaseService {
             let (photoURL, thumb) = try await uploadImage(data, sightingID: item.id)
             _ = try await createSighting(id: item.id, photoURL: photoURL, thumbnailURL: thumb, audioURL: nil, mediaType: "photo",
                                          latitude: item.latitude, longitude: item.longitude, notes: item.notes,
-                                         aiSpecies: item.aiSpecies, aiConfidence: item.aiConfidence, aiAdditionalSpecies: extras)
+                                         aiSpecies: species, aiConfidence: confidence, aiAdditionalSpecies: extras,
+                                         observedAt: item.createdAt)
         case .audio:
             let audioURL = try await uploadAudio(data, sightingID: item.id, filename: item.audioFilename ?? "recording.m4a")
             _ = try await createSighting(id: item.id, photoURL: nil, thumbnailURL: nil, audioURL: audioURL, mediaType: "audio",
