@@ -67,6 +67,8 @@ final class CameraViewModel: NSObject, ObservableObject, CLLocationManagerDelega
         lastAdditionalSuggestions = []
         Task {
             let results = await BirdClassifier.shared.classifyTopN(image: image, count: 3)
+            // In rapid succession the person may have submitted or replaced this photo while it was being looked at.
+            guard capturedImage === image else { return }
             aiCandidates = results
             aiSuggestion = results.first
             var extras = await MultiBirdDetector.detectAdditional(in: image, primarySpecies: results.first?.species)
