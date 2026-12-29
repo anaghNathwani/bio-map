@@ -46,6 +46,9 @@ targets:
         # Only standard HTTPS/TLS is used, so App Store Connect skips the export-compliance prompt on every build.
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
+        # Lets the upload queue finish when signal returns while the app is closed (BackgroundUpload).
+        UIBackgroundModes: [processing]
+        BGTaskSchedulerPermittedIdentifiers: [com.biomap.BioMap.upload]
         NSCameraUsageDescription: BioMap needs camera access to photograph bird sightings.
         NSMicrophoneUsageDescription: BioMap records bird calls to identify species by sound.
         NSLocationWhenInUseUsageDescription: BioMap attaches your GPS location to each sighting so it can be placed on the map.
