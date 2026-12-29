@@ -72,6 +72,7 @@ final class CameraViewModel: NSObject, ObservableObject, CLLocationManagerDelega
             aiCandidates = results
             aiSuggestion = results.first
             var extras = await MultiBirdDetector.detectAdditional(in: image, primarySpecies: results.first?.species)
+            guard capturedImage === image else { return }
             // The whole frame often gives no answer when two birds share it; promote the best window answer instead.
             if results.isEmpty, let best = extras.first {
                 let promoted = ClassificationResult(species: best.species, confidence: Float(best.confidence))
