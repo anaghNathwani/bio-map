@@ -63,7 +63,7 @@ struct SightingDetailView: View {
                 .disabled(detail == nil)
             }
         }
-        .sheet(item: $reportTarget) { target in
+        .sheet(item: $reportTarget, onDismiss: applyHiding) { target in
             ReportSheet(target: target)
         }
         .sheet(isPresented: $showAnnotate) {
