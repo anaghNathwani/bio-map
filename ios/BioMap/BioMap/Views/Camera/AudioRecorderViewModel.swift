@@ -12,8 +12,8 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
     @Published var isUploading = false
     @Published var error: String?
     @Published var recordingSeconds: Int = 0
-    @Published var aiSuggestion: String?
-    @Published var aiConfidence: Double?
+    /// The primary guess for the recording just submitted, for the optional review card.
+    @Published var lastSuggestion: ClassificationResult?
     /// Additional distinct species BirdNET heard in the same recording, beyond
     /// the primary aiSuggestion — see live_poll.py's aiSpeciesSuggestions.
     @Published var aiAdditionalSuggestions: [BirdCandidate] = []
