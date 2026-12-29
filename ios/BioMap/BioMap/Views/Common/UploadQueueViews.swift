@@ -135,7 +135,7 @@ struct UploadQueueView: View {
 
     private func status(_ item: QueuedUpload) -> String {
         switch item.state {
-        case .uploading: return "Uploading…"
+        case .uploading: return manager.isOnline ? "Uploading…" : "Waiting for connection"
         case .waiting:
             if !manager.isOnline { return "Waiting for connection" }
             return item.attempts > 0 ? "Will retry shortly" : "Waiting its turn"
