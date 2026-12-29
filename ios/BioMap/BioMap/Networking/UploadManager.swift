@@ -271,6 +271,14 @@ final class UploadManager: ObservableObject {
             } catch {
                 guard let j = items.firstIndex(where: { $0.id == item.id }) else { continue }
                 items[j].lastError = error.localizedDescription
+                // A weak or missing signal is not the sighting's fault: it never counts towards giving up.
+                if Self.isConnectivity(error) {
+                    items[j].state = .waiting
+                    items[j].nextAttempt = Date().addingTimeInterval(retryDelay(Self.connectivityRetryStep))
+                    save()
+                    continue
+                }
+                items[j].attempts += 1
                 if Self.isPermanent(error) || items[j].attempts >= Self.maxAttempts {
                     items[j].state = .failed
                 } else {
