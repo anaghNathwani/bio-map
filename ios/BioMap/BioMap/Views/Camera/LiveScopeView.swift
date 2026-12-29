@@ -8,6 +8,7 @@ struct LiveScopeView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var scope: LiveBirdScope
     @ObservedObject private var controls: ScopeCameraControls
+    @GestureState private var isPinching = false
 
     init() {
         let scope = LiveBirdScope()
