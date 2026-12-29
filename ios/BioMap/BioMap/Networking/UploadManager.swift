@@ -185,6 +185,32 @@ final class UploadManager: ObservableObject {
 
     // MARK: - Running
 
+    /// Called by the network monitor. Coming back online sends everything at once, without waiting out retry delays.
+    func setOnline(_ online: Bool) {
+        let was = isOnline
+        isOnline = online
+        guard online, !was else { return }
+        for i in items.indices where items[i].state == .waiting { items[i].nextAttempt = nil }
+        save()
+        resume()
+    }
+
+    /// Runs the queue and returns once it has nothing more it can send right now (used by the background task).
+    func drain() async {
+        resume()
+        while running, !Task.isCancelled { try? await Task.sleep(nanoseconds: 500_000_000) }
+    }
+
+    /// Errors that mean "no usable connection".
+    static func isConnectivity(_ error: Error) -> Bool {
+        let ns = error as NSError
+        if ns.domain == NSURLErrorDomain { return true }
+        if ns.domain == FirestoreErrorDomain {
+            return [FirestoreErrorCode.unavailable, .deadlineExceeded].map(\.rawValue).contains(ns.code)
+        }
+        return false
+    }
+
     /// Starts (or continues) uploading whatever is due. Safe to call at any time.
     func resume() {
         guard !running else { return }
