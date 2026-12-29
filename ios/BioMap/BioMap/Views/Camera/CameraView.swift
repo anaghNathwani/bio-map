@@ -80,24 +80,6 @@ struct CameraView: View {
                 }
             }
         }
-        .alert("Sighting Submitted!", isPresented: $showPlainSuccess) {
-            Button("Great!") {}
-        } message: {
-            Text("It is in your upload queue and will appear on the map as soon as it has sent. You can keep going.")
-        }
-    }
-
-    private func aiReviewSheet(species: String, confidence: Double) -> some View {
-        VStack {
-            Spacer()
-            AIPredictionCard(species: species, confidence: confidence) { verdict in
-                pendingVerdict = verdict
-                showAIReview = false
-                showAnnotate = true
-            }
-            Spacer()
-        }
-        .presentationDetents([.medium])
     }
 
     private func fetchVisionCandidates(_ img: UIImage) async {
