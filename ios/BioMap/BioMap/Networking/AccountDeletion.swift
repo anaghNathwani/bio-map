@@ -64,6 +64,8 @@ extension FirebaseService {
             let annotations = try await db.collectionGroup("annotations").whereField("userId", isEqualTo: uid).getDocuments()
             try await deleteAll(annotations.documents.map(\.reference))
         } catch {
+            // Usually the collection-group rule or index isn't deployed. The account is still deleted, so tell the
+            // operator (feedback is emailed to them) which account's annotations need removing by hand.
             annotationsRemoved = false
         }
 
