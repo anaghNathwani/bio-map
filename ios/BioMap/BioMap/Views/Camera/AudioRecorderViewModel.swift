@@ -136,6 +136,7 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
     /// `maxRecordingSeconds` (see AudioImporter for why), then identified
     /// exactly like a fresh recording.
     func importAudio(from source: URL) async {
+        clearLastSubmission()
         // Files chosen via the system picker are only readable inside this scope.
         let scoped = source.startAccessingSecurityScopedResource()
         defer { if scoped { source.stopAccessingSecurityScopedResource() } }
