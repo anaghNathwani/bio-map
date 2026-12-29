@@ -42,6 +42,11 @@ final class BlockedUsers: ObservableObject {
         UserDefaults.standard.set(users, forKey: Self.key)
     }
 
+    func removeAll() {
+        users = [:]
+        UserDefaults.standard.removeObject(forKey: Self.key)
+    }
+
     /// Non-isolated read for use inside fetch code.
     nonisolated static func blockedIDs() -> Set<String> {
         Set(((UserDefaults.standard.dictionary(forKey: key) as? [String: String]) ?? [:]).keys)
