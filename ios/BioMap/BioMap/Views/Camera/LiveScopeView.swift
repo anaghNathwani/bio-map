@@ -24,6 +24,10 @@ struct LiveScopeView: View {
             if scope.status == .running || scope.status == .starting {
                 CameraPreview(session: scope.session, controls: controls).ignoresSafeArea()
             }
+            // Above the preview so it gets the touches: tap anywhere that isn't a bird to focus there, drag after a tap
+            // for exposure, pinch to zoom.
+            Color.clear.contentShape(Rectangle()).ignoresSafeArea()
+                .gesture(SpatialTapGesture().onEnded { controls.focus(at: $0.location) })
             GeometryReader { geo in
                 let map = FrameMap(frame: scope.frameSize, view: geo.size)
                 TimelineView(.animation(minimumInterval: 1.0 / 12.0, paused: reduceMotion)) { timeline in
