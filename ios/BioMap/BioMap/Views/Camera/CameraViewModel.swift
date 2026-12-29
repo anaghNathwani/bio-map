@@ -61,6 +61,10 @@ final class CameraViewModel: NSObject, ObservableObject, CLLocationManagerDelega
         aiCandidates = []
         aiAdditionalSuggestions = []
         didClassify = false
+        // The previous submission's review card gives way to the new photo.
+        lastUploadedSightingID = nil
+        lastAISuggestion = nil
+        lastAdditionalSuggestions = []
         Task {
             let results = await BirdClassifier.shared.classifyTopN(image: image, count: 3)
             aiCandidates = results
