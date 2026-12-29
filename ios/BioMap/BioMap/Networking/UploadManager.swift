@@ -368,7 +368,7 @@ extension FirebaseService {
             _ = try await createSighting(id: item.id, photoURL: nil, thumbnailURL: nil, audioURL: audioURL, mediaType: "audio",
                                          latitude: item.latitude, longitude: item.longitude, notes: item.notes,
                                          aiSpecies: item.aiSpecies, aiConfidence: item.aiConfidence,
-                                         aiAdditionalSpecies: extras, aiAnalyzed: item.aiAnalyzed)
+                                         aiAdditionalSpecies: extras, aiAnalyzed: item.aiAnalyzed, observedAt: item.createdAt)
         }
     }
 }
