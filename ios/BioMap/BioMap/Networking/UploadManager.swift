@@ -256,8 +256,11 @@ final class UploadManager: ObservableObject {
                 // Annotations written before (or while) this uploaded. Each is removed only once it has been sent, so a
                 // failure keeps it for the retry; on that retry `perform` sees the sighting already exists and returns.
                 while let a = items.first(where: { $0.id == item.id })?.annotations.first {
-                    if let j = items.firstIndex(where: { $0.id == item.id }) { items[j].annotations.removeFirst() }
-                    await submitAnnotation(item.id, a)
+                    try await submitAnnotation(item.id, a)
+                    if let j = items.firstIndex(where: { $0.id == item.id }), items[j].annotations.first == a {
+                        items[j].annotations.removeFirst()
+                    }
+                    save()
                 }
                 if let j = items.firstIndex(where: { $0.id == item.id }) {
                     try? FileManager.default.removeItem(at: fileURL(for: items[j]))
