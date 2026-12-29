@@ -214,8 +214,6 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
 
         isUploading = true
         error = nil
-        noBirdDetected = false
-        let sightingID = UUID().uuidString
 
         // Identification already ran when recording stopped; if it's still going,
         // wait for it. nil means it couldn't run at all — distinct from "ran and
