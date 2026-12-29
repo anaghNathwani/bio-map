@@ -319,8 +319,13 @@ final class FirebaseService {
         try await submitAnnotationNow(sightingID: sightingID, species: species, confidence: confidence, behavior: behavior, agePlumage: agePlumage, reviewOfAI: reviewOfAI)
     }
 
-    func submitAnnotationNow(sightingID: String, species: String, confidence: Double, behavior: String?, agePlumage: String?, reviewOfAI: String? = nil) async throws {
+    /// `documentID` makes the write idempotent (the upload queue retries with the same id): if that annotation already
+    /// exists, nothing is written or counted again.
+    func submitAnnotationNow(sightingID: String, species: String, confidence: Double, behavior: String?, agePlumage: String?,
+                             reviewOfAI: String? = nil, documentID: String? = nil) async throws {
         guard let uid = currentUID else { throw AppError.notLoggedIn }
+        let annotations = db.collection("sightings").document(sightingID).collection("annotations")
+        if let documentID, (try? await annotations.document(documentID).getDocument())?.exists == true { return }
         let username = await fetchUsername() ?? "unknown"
 
         var data: [String: Any] = [
