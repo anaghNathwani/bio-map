@@ -96,7 +96,7 @@ struct LiveScopeView: View {
         let width = CGFloat(text.count) * fontSize * 0.62 + 14
         let x = min(max(rect.minX + width / 2, width / 2 + 4), size.width - width / 2 - 4)
         return Text(text)
-            .font(.system(size: selected ? 13 : 11, weight: .bold, design: .monospaced))
+            .font(.system(size: fontSize, weight: .bold, design: .monospaced))
             .foregroundStyle(Self.green)
             .padding(.horizontal, 6).padding(.vertical, 3)
             .background(Color.black.opacity(0.82))
