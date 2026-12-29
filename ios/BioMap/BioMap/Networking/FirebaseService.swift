@@ -365,6 +365,7 @@ final class FirebaseService {
             .order(by: "annotationCount", descending: true)
             .limit(to: limit)
             .getDocuments()
+        let hidden = BlockedUsers.blockedIDs()
         return snap.documents.compactMap { doc in
             guard let username = doc.data()["username"] as? String,
                   let count = doc.data()["annotationCount"] as? Int else { return nil }
