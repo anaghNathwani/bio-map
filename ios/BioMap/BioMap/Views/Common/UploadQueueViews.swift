@@ -23,7 +23,7 @@ struct UploadStatusPill: View {
         if visibility.hiders > 0 { return nil }
         let mine = manager.mine
         let active = mine.filter { $0.state != .failed }
-        if mine.contains(where: { $0.state == .uploading }) { return .uploading(active.count) }
+        if manager.isOnline, mine.contains(where: { $0.state == .uploading }) { return .uploading(active.count) }
         if !active.isEmpty { return .waiting(active.count, offline: !manager.isOnline) }
         if !mine.isEmpty { return .failed(mine.count) }
         if showDone { return .done }
