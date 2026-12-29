@@ -244,20 +244,8 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
         recordingSeconds = 0
         clearIdentification()
         lastUploadedSightingID = sightingID
-        if let detections {
-            aiAdditionalSuggestions = Array(extras)
-            aiConfidence = top.map { Double($0.confidence) }
-            noBirdDetected = detections.isEmpty
-            if let top {
-                aiSuggestion = top.species      // the view's onChange presents the AI review card
-            } else {
-                uploadSuccess = true
-            }
-        } else {
-            // Couldn't identify on this device: the scheduled server job fills it in later. Nothing to wait for here.
-            analysisTimedOut = true
-            uploadSuccess = true
-        }
+        lastSuggestion = top
+        aiAdditionalSuggestions = Array(extras)
         isUploading = false
     }
 
