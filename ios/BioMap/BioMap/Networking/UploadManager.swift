@@ -162,6 +162,20 @@ final class UploadManager: ObservableObject {
         save()
     }
 
+    /// Before an account is deleted: drop everything it still has waiting, then wait (up to `timeout`) for an upload
+    /// already in flight to finish, so nothing is created after its sightings have been deleted.
+    func clearForAccountDeletion(uid: String, timeout: TimeInterval = 60) async {
+        for item in items where item.userId == uid && item.state != .uploading {
+            try? FileManager.default.removeItem(at: fileURL(for: item))
+        }
+        items.removeAll { $0.userId == uid && $0.state != .uploading }
+        save()
+        let deadline = Date().addingTimeInterval(timeout)
+        while items.contains(where: { $0.userId == uid && $0.state == .uploading }), Date() < deadline {
+            try? await Task.sleep(nanoseconds: 250_000_000)
+        }
+    }
+
     /// Drops everything for one account (used when it is deleted).
     func removeAll(forUser uid: String) {
         for item in items where item.userId == uid { try? FileManager.default.removeItem(at: fileURL(for: item)) }
