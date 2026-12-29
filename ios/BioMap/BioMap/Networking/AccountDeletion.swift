@@ -91,7 +91,7 @@ extension FirebaseService {
         }
     }
 
-    /// What this device kept about the account: name, accepted terms, saved sightings, unsent uploads.
+    /// What this device kept about the account: name, accepted terms, saved sightings, unsent uploads, hidden users.
     static func wipeLocalData(uid: String) {
         let defaults = UserDefaults.standard
         for key in ["username", "termsAccepted.\(uid)", "saved_sighting_ids", "pending_uploads"] { defaults.removeObject(forKey: key) }
