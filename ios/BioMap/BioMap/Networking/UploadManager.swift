@@ -61,6 +61,8 @@ final class UploadManager: ObservableObject {
         })
 
     static let maxAttempts = 6
+    /// Connection errors retry at the delay of this attempt (20 s), however many there have been.
+    static let connectivityRetryStep = 3
 
     @Published private(set) var items: [QueuedUpload] = []
     /// Bumped each time one finishes, so the status pill can show "Uploaded" for a moment.
