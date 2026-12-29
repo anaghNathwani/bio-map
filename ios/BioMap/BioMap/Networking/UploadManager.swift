@@ -55,8 +55,9 @@ final class UploadManager: ObservableObject {
         currentUserID: { FirebaseService.shared.currentUID },
         perform: { item, data in try await FirebaseService.shared.performQueuedUpload(item, data: data) },
         submitAnnotation: { id, a in
-            try? await FirebaseService.shared.submitAnnotationNow(sightingID: id, species: a.species, confidence: a.confidence,
-                                                                  behavior: a.behavior, agePlumage: a.agePlumage, reviewOfAI: a.reviewOfAI)
+            try await FirebaseService.shared.submitAnnotationNow(sightingID: id, species: a.species, confidence: a.confidence,
+                                                                 behavior: a.behavior, agePlumage: a.agePlumage, reviewOfAI: a.reviewOfAI,
+                                                                 documentID: a.id)
         })
 
     static let maxAttempts = 6
