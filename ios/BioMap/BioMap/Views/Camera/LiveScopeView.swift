@@ -209,6 +209,8 @@ struct CameraPreview: UIViewRepresentable {
         view.previewLayer.session = session
         view.previewLayer.videoGravity = .resizeAspectFill
         view.backgroundColor = .black
+        // Display only: touches go to the SwiftUI layers above (focus, pinch, exposure, bird taps).
+        view.isUserInteractionEnabled = false
         controls?.previewLayer = view.previewLayer
         return view
     }
