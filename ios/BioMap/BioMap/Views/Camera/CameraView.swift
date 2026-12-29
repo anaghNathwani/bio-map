@@ -130,8 +130,7 @@ struct CameraView: View {
                         .frame(width: 40, height: 40)
                         .background(c.fg.opacity(0.72), in: Circle())
                 }
-                .disabled(vm.isUploading)
-                .padding(12)
+                                .padding(12)
                 .accessibilityLabel("Retake photo")
             }
             .padding(.horizontal)
