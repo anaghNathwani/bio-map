@@ -342,6 +342,16 @@ struct SightingDetailView: View {
         }
     }
 
+    /// After a report: if its author is now hidden, leave the sighting (theirs) or reload it (their annotation disappears).
+    private func applyHiding() {
+        guard let detail else { return }
+        if BlockedUsers.blockedIDs().contains(detail.userId) {
+            dismiss()
+        } else {
+            Task { await loadDetail() }
+        }
+    }
+
     /// Plays the embedded recording.
     private func togglePlayback(_ detail: SightingDetail) async {
         if playback.isPlaying { playback.stop(); return }
