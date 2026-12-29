@@ -240,7 +240,7 @@ final class UploadManager: ObservableObject {
         }
         defer {
             running = false
-            if background != .invalid { UIApplication.shared.endBackgroundTask(background) }
+            window.end()
             scheduleRetry()
         }
         while let i = nextDueIndex() {
