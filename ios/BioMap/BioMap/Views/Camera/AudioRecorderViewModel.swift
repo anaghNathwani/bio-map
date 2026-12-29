@@ -20,10 +20,6 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
     @Published var meterLevel: Float = 0
     @Published var notes = ""
     @Published var hasRecording = false
-    /// True while waiting for the self-hosted BirdNET watcher (ml_pipeline/live_poll.py)
-    /// to analyze the just-uploaded recording.
-    @Published var isAnalyzing = false
-    @Published var analysisTimedOut = false
     @Published var lastUploadedSightingID: String?
     /// On-device BirdNET ran on the last submission and didn't hear a bird it
     /// was confident about (as opposed to not being able to run at all).
