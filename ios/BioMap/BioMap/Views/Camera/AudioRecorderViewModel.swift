@@ -66,6 +66,7 @@ final class AudioRecorderViewModel: NSObject, ObservableObject, CLLocationManage
     }
 
     func startRecording() {
+        clearLastSubmission()
         #if canImport(UIKit)
         let session = AVAudioSession.sharedInstance()
         do {
