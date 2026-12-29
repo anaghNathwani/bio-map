@@ -12,7 +12,6 @@ struct CameraView: View {
     @State private var showBirdInfo = false
     @State private var visionCandidates: [VisionCandidate] = []
     @State private var showAnnotate = false
-    @State private var showPlainSuccess = false
     @State private var pendingVerdict: AIVerdict?
     // ModelManager.isModelAvailable isn't observable, so this view wouldn't
     // otherwise notice when a download finishes — tracked locally instead.
