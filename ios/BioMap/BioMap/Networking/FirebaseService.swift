@@ -370,7 +370,7 @@ final class FirebaseService {
             guard let username = doc.data()["username"] as? String,
                   let count = doc.data()["annotationCount"] as? Int else { return nil }
             return LeaderboardEntry(id: doc.documentID, username: username, annotationCount: count)
-        }.filter { !BlockedUsers.blockedIDs().contains($0.id) }
+        }.filter { !hidden.contains($0.id) }
     }
 }
 
