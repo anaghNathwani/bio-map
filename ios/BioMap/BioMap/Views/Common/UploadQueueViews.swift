@@ -13,6 +13,7 @@ final class UploadPillVisibility: ObservableObject {
 struct UploadStatusPill: View {
     @Environment(\.colorScheme) private var scheme
     @ObservedObject private var manager = UploadManager.shared
+    @ObservedObject private var visibility = UploadPillVisibility.shared
     @State private var showQueue = false
     @State private var showDone = false
 
