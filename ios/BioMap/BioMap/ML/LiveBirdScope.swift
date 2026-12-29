@@ -97,7 +97,8 @@ final class LiveBirdScope: NSObject, ObservableObject, AVCaptureVideoDataOutputS
         self.request = request
 
         session.beginConfiguration()
-        session.sessionPreset = .hd1280x720
+        // Assigning an unsupported preset raises an exception; keep the default (.high) in that case.
+        if session.canSetSessionPreset(.hd1280x720) { session.sessionPreset = .hd1280x720 }
         if session.canAddInput(input) { session.addInput(input) }
         output.alwaysDiscardsLateVideoFrames = true
         output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
