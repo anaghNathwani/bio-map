@@ -1,6 +1,6 @@
 import React from 'react'
 import { FileText } from 'lucide-react'
-import StaticPageHeader from '../components/StaticPageHeader.jsx'
+import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import usePageMeta from '../lib/pageMeta.js'
 import { TERMS_INTRO, TERMS_SECTIONS, TERMS_UPDATED } from '../content/terms.js'
@@ -11,7 +11,7 @@ export default function TermsPage() {
   usePageMeta('/terms')
   return (
     <div className="static-page">
-      <StaticPageHeader />
+      <SiteHeader />
 
       <main id="main">
       <div className="static-page-hero">

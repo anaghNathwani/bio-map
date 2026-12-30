@@ -1,0 +1,73 @@
+.home { background: var(--bg); color: var(--fg); overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.band { padding-top: clamp(72px, 11vw, 160px); padding-bottom: clamp(72px, 11vw, 160px); }
+.band + .band { border-top: 1px solid var(--rule); }
+.h-large { font-size: clamp(40px, 6vw, 82px); }
+.h-medium { font-size: clamp(32px, 3.6vw, 48px); }
+.lede { max-width: 46ch; margin-top: 28px; font-size: 18px; line-height: 1.6; color: var(--fg-soft); }
+
+/* Hero: a poster. The flock owns the sky, the words sit at the bottom left. */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: max(620px, calc(100svh - 64px)); }
+.hero-flock { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-copy { position: relative; width: 100%; padding-bottom: clamp(32px, 7vh, 88px); pointer-events: none; }
+.hero-copy a, .hero-copy button { pointer-events: auto; }
+.hero h1 { display: flex; flex-direction: column; }
+.hero-look { font-size: clamp(84px, 15vw, 208px); line-height: 0.92; letter-spacing: -0.035em; }
+.hero-line { max-width: 24ch; margin-top: 18px; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.12; }
+.hero-sub { max-width: 44ch; margin-top: 18px; font-size: 17px; line-height: 1.6; color: var(--fg-soft); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 30px; font-size: 16px; }
+.hero-story { margin-left: auto; font-size: 14px; }
+
+/* One sighting, written down. */
+.fact, .join { display: grid; gap: 56px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+.record {
+  padding: 28px 28px 18px;
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .35);
+  transform: rotate(1.4deg);
+}
+.record dl > div { display: grid; grid-template-columns: 82px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.record dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-soft); padding-top: 5px; }
+.record dd { font-family: var(--font-serif-brand); font-size: 21px; line-height: 1.3; }
+.record dd i { display: block; font-size: 15px; color: var(--fg-soft); }
+.record figcaption { padding-top: 14px; font-size: 13px; color: var(--accent); }
+
+.steps { margin-top: 64px; list-style: none; }
+.steps li {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 5fr) minmax(0, 6fr);
+  gap: 24px;
+  padding: 36px 0;
+  border-top: 1px solid var(--fg);
+}
+.step-number { font-style: italic; font-size: 56px; line-height: .9; color: var(--accent); }
+.steps h3 { font-size: clamp(26px, 3vw, 40px); }
+.steps p { max-width: 52ch; line-height: 1.65; color: var(--fg-soft); }
+.steps .step-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+
+.chorus { padding: clamp(96px, 16vw, 220px) 0 clamp(64px, 9vw, 120px); }
+.chorus-line { max-width: 13ch; font-size: clamp(48px, 9vw, 132px); }
+.chorus-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px; margin-top: 56px; }
+.chorus-foot p { max-width: 46ch; line-height: 1.6; color: var(--fg-soft); }
+
+.join { align-items: start; }
+.join-title { font-size: 30px; margin-bottom: 12px; }
+
+.faq { display: grid; gap: 40px; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+.faq details { border-top: 1px solid var(--rule); }
+.faq details:last-child { border-bottom: 1px solid var(--rule); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 24px; font-weight: 300; color: var(--accent); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq h3 { font-family: var(--font-serif-brand); font-size: 23px; line-height: 1.3; }
+.faq details p { max-width: 60ch; padding-bottom: 24px; line-height: 1.65; color: var(--fg-soft); }
+
+@media (max-width: 860px) {
+  .fact, .join, .faq { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .steps li { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; }
+  .steps li > div { grid-column: 2; }
+  .step-number { font-size: 38px; }
+  .hero-story { margin-left: 0; width: 100%; text-align: left; }
+}

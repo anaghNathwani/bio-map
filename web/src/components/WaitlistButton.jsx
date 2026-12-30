@@ -19,8 +19,8 @@ export default function WaitlistButton({ size = 'md', className = '' }) {
         onClick={() => setOpen(true)}
         className={
           large
-            ? `btn-blue px-7 py-3 text-[17px] ${className}`
-            : `btn-blue px-6 py-2.5 text-[15px] ${className}`
+            ? `btn-primary px-7 py-3 text-[17px] ${className}`
+            : `btn-primary px-6 py-2.5 text-[15px] ${className}`
         }
       >
         Join the waitlist

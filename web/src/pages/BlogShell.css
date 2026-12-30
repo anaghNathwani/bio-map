@@ -9,9 +9,9 @@
 
 .blog-sidebar {
   position: sticky;
-  top: 66px;
+  top: 64px;
   align-self: start;
-  max-height: calc(100vh - 66px);
+  max-height: calc(100vh - 64px);
   overflow-y: auto;
   padding: 40px 0;
   border-right: 1px solid var(--rule);
@@ -49,7 +49,7 @@
   line-height: 1.4;
   color: var(--fg-soft);
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: 2px;
   transition: color .15s ease, background .15s ease;
 }
 
@@ -63,7 +63,7 @@
 .blog-sidebar-empty { font-size: 13px; color: var(--fg-soft); margin: 0; }
 
 .blog-main { padding: 48px 0 64px; min-width: 0; }
-.blog-main .static-page-h1 { font-size: 34px; margin-bottom: 10px; }
+.blog-main .static-page-h1 { font-size: clamp(38px, 5vw, 56px); margin-bottom: 14px; }
 .blog-main .static-page-sub { margin: 0 0 32px; max-width: 560px; }
 
 @media (max-width: 760px) {

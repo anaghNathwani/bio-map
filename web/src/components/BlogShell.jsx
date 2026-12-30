@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { BookOpen } from 'lucide-react'
-import StaticPageHeader from './StaticPageHeader.jsx'
+import SiteHeader from './SiteHeader.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import usePageMeta from '../lib/pageMeta.js'
 import { POSTS } from '../content/posts.js'
@@ -21,7 +21,7 @@ export default function BlogShell({ meta, children }) {
   usePageMeta(meta)
   return (
     <div className="static-page">
-      <StaticPageHeader />
+      <SiteHeader />
       <div className="blog-shell">
         <aside className="blog-sidebar">
           <nav aria-label="Blog">

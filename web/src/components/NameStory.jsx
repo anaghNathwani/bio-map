@@ -22,7 +22,7 @@ export default function NameStoryLink({ className = '' }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className={`link-chevron ${className}`}
+        className={`link-more ${className}`}
       >
         Why we changed our name
       </button>
@@ -54,7 +54,7 @@ function NameStoryDialog({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="name-story-title"
-        className="relative flex max-h-[92vh] w-full max-w-[640px] flex-col rounded-t-[28px] bg-[var(--bg)] shadow-2xl sm:rounded-[28px]"
+        className="relative flex max-h-[92vh] w-full max-w-[640px] flex-col rounded-t-[4px] bg-[var(--bg)] shadow-2xl sm:rounded-[4px]"
       >
         <button
           ref={closeRef}
@@ -67,7 +67,7 @@ function NameStoryDialog({ onClose }) {
         </button>
         <div className="overflow-y-auto px-7 pb-10 pt-12 text-left sm:px-10">
           <p className="text-[13px] font-semibold text-[var(--fg-soft)]">From the BioMap team</p>
-          <h2 id="name-story-title" className="mt-2 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[44px]">
+          <h2 id="name-story-title" className="display mt-2 text-[36px] sm:text-[48px]">
             {NAME_STORY_TITLE}
           </h2>
           <div className="mt-6 space-y-5 text-[17px] leading-[1.6] tracking-[-0.01em] text-[var(--fg)]/90">

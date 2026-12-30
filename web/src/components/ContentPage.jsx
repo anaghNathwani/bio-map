@@ -1,5 +1,5 @@
 import React from 'react'
-import StaticPageHeader from './StaticPageHeader.jsx'
+import SiteHeader from './SiteHeader.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import RelatedLinks from './RelatedLinks.jsx'
 import usePageMeta from '../lib/pageMeta.js'
@@ -12,7 +12,7 @@ export default function ContentPage({ meta, icon: Icon, title, intro, children }
   const route = typeof meta === 'string' ? routeFor(meta) : meta
   return (
     <div className="static-page">
-      <StaticPageHeader />
+      <SiteHeader />
       <main id="main">
         <div className="static-page-hero">
           {Icon && (

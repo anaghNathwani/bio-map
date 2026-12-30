@@ -1,6 +1,6 @@
 import React from 'react'
 import { Globe, Camera, Mic, MapPin } from 'lucide-react'
-import StaticPageHeader from '../components/StaticPageHeader.jsx'
+import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import usePageMeta from '../lib/pageMeta.js'
 import './StaticPage.css'
@@ -9,7 +9,7 @@ export default function CitizenSciencePage() {
   usePageMeta('/citizen-science')
   return (
     <div className="static-page">
-      <StaticPageHeader />
+      <SiteHeader />
 
       <main id="main">
       <div className="static-page-hero">

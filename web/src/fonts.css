@@ -1,1 +1,4 @@
-/* System font stack (SF Pro on Apple devices) — no webfonts are shipped. */
+/* Brand type, shared with the social campaign (docs/social). Both are SIL Open Font License. */
+@font-face { font-family: 'Fraunces'; src: url('./assets/fonts/fraunces-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('./assets/fonts/fraunces-latin-wght-italic.woff2') format('woff2'); font-style: italic; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('./assets/fonts/geist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }

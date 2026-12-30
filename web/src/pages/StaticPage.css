@@ -5,122 +5,55 @@
   font-family: var(--font-system);
 }
 
-.static-page-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  padding: 20px 24px;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--rule);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 12px;
-}
-
-.static-page-header > button {
-  justify-self: end;
-}
-
-.static-page-back {
-  color: var(--fg-soft);
-  text-decoration: none;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: color .15s ease;
-}
-
-.static-page-back:hover {
-  color: var(--fg);
-}
-
-.static-page-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-system);
-  letter-spacing: -0.02em;
-  font-size: 17px;
-  color: var(--fg);
-}
-
-.static-page-logo img {
-  height: 18px;
-  width: 18px;
-}
-
-.static-page-logo .static-page-back {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--fg);
-  text-transform: none;
-  letter-spacing: normal;
-  font-family: var(--font-system);
-  letter-spacing: -0.02em;
-  font-size: 17px;
-}
-
 .static-page-hero {
-  max-width: 640px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 64px 24px 48px;
-  text-align: center;
+  padding: 88px 24px 48px;
 }
 
 .static-page-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 22px;
-  border: 1px solid var(--rule);
   color: var(--accent);
+  margin-bottom: 24px;
 }
 
 .static-page-h1 {
-  font-family: var(--font-system);
-  letter-spacing: -0.02em;
-  font-size: 38px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.12;
-  margin: 0 0 14px;
+  font-family: var(--font-serif-brand);
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  line-height: 1.04;
+  text-wrap: balance;
+  margin: 0 0 20px;
   color: var(--fg);
 }
 
 .static-page-sub {
-  font-size: 16px;
+  font-size: 19px;
   line-height: 1.6;
   color: var(--fg-soft);
-  max-width: 480px;
-  margin: 0 auto;
+  max-width: 52ch;
+  margin: 0;
 }
 
 .static-page-section {
-  max-width: 640px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 48px 24px 64px;
-  border-top: 1px solid var(--rule);
+  padding: 48px 24px 96px;
+  border-top: 1px solid var(--fg);
 }
 
 .static-page-h2 {
-  font-family: var(--font-system);
-  letter-spacing: -0.02em;
-  font-size: 21px;
-  font-weight: 500;
+  font-family: var(--font-serif-brand);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
   color: var(--fg);
   margin: 0 0 14px;
 }
 
 .static-page-p {
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.75;
   color: var(--fg-soft);
   margin: 0 0 36px;
@@ -140,10 +73,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 600;
-  font-size: 15px;
+  font-family: var(--font-serif-brand);
+  font-size: 22px;
+  line-height: 1.3;
   color: var(--fg);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .static-page-card-title svg {
@@ -152,7 +86,7 @@
 }
 
 .static-page-card-body {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--fg-soft);
   line-height: 1.65;
 }

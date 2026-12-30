@@ -44,7 +44,7 @@ export default function WaitlistForm({ autoFocusEmail = false, idPrefix = 'waitl
         <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--accent)] text-[var(--accent)]">
           <Check size={20} strokeWidth={2} />
         </div>
-        <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.02em]">You&rsquo;re on the list</h3>
+        <h3 className="mt-4 display text-[30px]">You&rsquo;re on the list</h3>
         <p className="mt-2 max-w-[34ch] text-[14px] leading-relaxed text-[var(--fg-soft)]">
           We&rsquo;re rolling the beta out slowly so we can keep up with everyone&rsquo;s feedback.
           We&rsquo;ll send a TestFlight invite to your iCloud email when it&rsquo;s your turn.
@@ -98,7 +98,7 @@ export default function WaitlistForm({ autoFocusEmail = false, idPrefix = 'waitl
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="btn-blue w-full px-5 py-3 text-[17px]"
+        className="btn-primary w-full px-5 py-3 text-[17px]"
       >
         {status === 'submitting' ? 'Joining…' : 'Join the waitlist'}
       </button>

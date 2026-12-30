@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import StaticPageHeader from '../components/StaticPageHeader.jsx'
+import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import { NOT_FOUND_META } from '../notFoundMeta.js'
 import usePageMeta from '../lib/pageMeta.js'
@@ -10,7 +10,7 @@ export default function NotFoundPage() {
   usePageMeta(NOT_FOUND_META)
   return (
     <div className="static-page">
-      <StaticPageHeader />
+      <SiteHeader />
       <main id="main">
       <div className="static-page-hero">
         <h1 className="static-page-h1">Page not found</h1>

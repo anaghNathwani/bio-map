@@ -1,6 +1,6 @@
 import React from 'react'
 import { Cpu, Lock } from 'lucide-react'
-import StaticPageHeader from '../components/StaticPageHeader.jsx'
+import SiteHeader from '../components/SiteHeader.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import usePageMeta from '../lib/pageMeta.js'
 import './StaticPage.css'
@@ -10,7 +10,7 @@ export default function AIPage() {
   usePageMeta('/ai')
   return (
     <div className="static-page">
-      <StaticPageHeader />
+      <SiteHeader />
 
       <main id="main">
       <div className="static-page-hero">

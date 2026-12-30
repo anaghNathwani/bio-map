@@ -9,7 +9,7 @@
    reasoning as the legend and sighting popup below. */
 .app-header {
   padding: 12px 20px;
-  background: #1D1D1F;
+  background: #000000;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -18,10 +18,9 @@
 }
 
 .app-logo {
-  font-family: var(--font-system);
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif-brand);
   font-size: 20px;
-  color: #F5F5F7;
+  color: #f7f7f5;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -29,14 +28,14 @@
 
 .app-subtitle {
   font-size: 12px;
-  color: rgba(245, 245, 247, .65);
+  color: rgba(247, 247, 245, .65);
   margin-top: 1px;
 }
 
 .app-badge {
   margin-left: auto;
-  background: rgba(245, 245, 247, .12);
-  color: #F5F5F7;
+  background: rgba(247, 247, 245, .12);
+  color: #f7f7f5;
   padding: 3px 10px;
   border-radius: 20px;
   font-size: 12px;
@@ -63,14 +62,14 @@
   border-radius: 10px;
   padding: 10px 14px;
   font-size: 12px;
-  color: #F5F5F7;
-  border: 1px solid rgba(245, 245, 247, .12);
+  color: #f7f7f5;
+  border: 1px solid rgba(247, 247, 245, .12);
 }
 
 .legend-title {
   font-weight: 600;
   margin-bottom: 6px;
-  color: rgba(245, 245, 247, .6);
+  color: rgba(247, 247, 245, .6);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -125,6 +124,6 @@
   background: rgba(0, 0, 0, .78);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  --fg-soft: #A1A1A6;
-  --accent: #2997FF;
+  --fg-soft: #a3a3a0;
+  --accent: #ff747c;
 }
