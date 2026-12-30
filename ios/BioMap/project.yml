@@ -25,9 +25,11 @@ packages:
 settings:
   base:
     # The app and its widget extension must carry identical version/build numbers.
-    # Every upload to App Store Connect needs a higher build number than the last one (now 5).
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "6"
+    # Every upload to App Store Connect needs a higher build number than the last one (now 8).
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "8"
+    # Shown in the app. Apple only allows digits and dots in MARKETING_VERSION, so the edition name lives here.
+    VERSION_NAME: "2.0 Lite"
 
 targets:
   BioMap:
@@ -43,6 +45,7 @@ targets:
         GCSupportsGameMode: false
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        BioMapVersionName: $(VERSION_NAME)
         # Only standard HTTPS/TLS is used, so App Store Connect skips the export-compliance prompt on every build.
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}

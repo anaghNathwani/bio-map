@@ -59,7 +59,7 @@ Version numbers live in one place, `ios/BioMap/project.yml`, under the top-level
 ```yaml
 settings:
   base:
-    MARKETING_VERSION: "1.1"      # the user-visible version
+    MARKETING_VERSION: "2.0"      # the App Store version (digits and dots only; VERSION_NAME is what the app shows)
     CURRENT_PROJECT_VERSION: 5    # the build number
 ```
 

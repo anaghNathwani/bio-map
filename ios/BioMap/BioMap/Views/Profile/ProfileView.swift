@@ -143,6 +143,13 @@ struct ProfileView: View {
                     aboutRow("Community annotations", icon: "person.3.fill", path: "/community")
                     aboutRow("On-device AI identification", icon: "sparkles", path: "/ai")
                     aboutRow("Terms of Service", icon: "doc.text.fill", path: "/terms")
+
+                    LabeledContent {
+                        Text(appVersion)
+                    } label: {
+                        Label("Version", systemImage: "info.circle")
+                    }
+                    .listRowBackground(c.bg)
                 } header: {
                     Text("About")
                 }
@@ -281,6 +288,13 @@ struct ProfileView: View {
     }
 
     @ViewBuilder
+    /// e.g. "2.0 Lite (8)": the edition name from project.yml and the build number.
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let name = info?["BioMapVersionName"] as? String ?? info?["CFBundleShortVersionString"] as? String ?? ""
+        return "\(name) (\(info?["CFBundleVersion"] as? String ?? ""))"
+    }
+
     private func aboutRow(_ title: String, icon: String, path: String) -> some View {
         Button {
             if let url = URL(string: baseURL + path) { safariURL = url }
