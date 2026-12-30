@@ -15,6 +15,8 @@ import audio
 import genz
 
 HERE = pathlib.Path(__file__).parent
+SOCIAL = HERE.parents[1]                 # docs/social (this script lives in docs/social/tools/instagram)
+IG = SOCIAL / 'instagram'                # where the finished Instagram assets live
 SRC = HERE / 'src'
 FPS = 30
 
@@ -584,7 +586,7 @@ def render_reel(pg, name, html, dur, out):
 
 def main(which, filt=None):
     if which == 'audio':
-        for f in sorted((HERE / 'reels').glob('*.mp4')): audio.add_audio(f)
+        for f in sorted((IG / 'reels').glob('*.mp4')): audio.add_audio(f)
         return
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -593,38 +595,38 @@ def main(which, filt=None):
         if which in ('all', 'reels'):
             for name, fn in REELS.items():
                 if filt and filt not in name: continue
-                html, dur = fn(); render_reel(pg, name, html, dur, HERE / 'reels' / f'{name}.mp4')
-                audio.add_audio(HERE / 'reels' / f'{name}.mp4')
+                html, dur = fn(); render_reel(pg, name, html, dur, IG / 'reels' / f'{name}.mp4')
+                audio.add_audio(IG / 'reels' / f'{name}.mp4')
         if which in ('all', 'trailer'):
             for name, fn in TRAILER.items():
                 if filt and filt not in name: continue
-                html, dur = fn(); render_reel(pg, name, html, dur, HERE / 'reels' / f'{name}.mp4')
-                audio.add_audio(HERE / 'reels' / f'{name}.mp4')
+                html, dur = fn(); render_reel(pg, name, html, dur, IG / 'reels' / f'{name}.mp4')
+                audio.add_audio(IG / 'reels' / f'{name}.mp4')
         if which in ('all', 'rebrand'):
-            (HERE / 'rebrand').mkdir(exist_ok=True)
+            (IG / 'announcements' / 'rebrand').mkdir(parents=True, exist_ok=True)
             for name, fn in REBRAND.items():
                 if filt and filt not in name: continue
-                html, dur = fn(); render_reel(pg, name, html, dur, HERE / 'rebrand' / f'{name}.mp4')
-                audio.add_audio(HERE / 'rebrand' / f'{name}.mp4')
+                html, dur = fn(); render_reel(pg, name, html, dur, IG / 'announcements' / 'rebrand' / f'{name}.mp4')
+                audio.add_audio(IG / 'announcements' / 'rebrand' / f'{name}.mp4')
                 pg.set_viewport_size({'width': 1080, 'height': 1920}); pg.goto((SRC / f'reel-{name}.html').as_uri()); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(200)
-                pg.evaluate('render(6.4)'); pg.screenshot(path=str(HERE / 'rebrand' / f'{name}-cover.png'), type='png')   # cover = the name reveal
+                pg.evaluate('render(6.4)'); pg.screenshot(path=str(IG / 'announcements' / 'rebrand' / f'{name}-cover.png'), type='png')   # cover = the name reveal
         if which in ('all', 'genz'):
             for name, fn in genz.REELS.items():
-                html, dur = fn(); render_reel(pg, name, html, dur, HERE / 'reels' / f'{name}.mp4')
-                audio.add_audio(HERE / 'reels' / f'{name}.mp4')
+                html, dur = fn(); render_reel(pg, name, html, dur, IG / 'reels' / f'{name}.mp4')
+                audio.add_audio(IG / 'reels' / f'{name}.mp4')
         if which in ('all', 'carousels'):
             for cname, slides in CAROUSELS.items():
-                d = HERE / 'carousels' / cname; d.mkdir(exist_ok=True)
+                d = IG / 'carousels' / cname; d.mkdir(exist_ok=True)
                 for i, (html, size) in enumerate(carousel(slides), 1):
                     render_still(pg, f'car-{cname}-{i}', html, size, d / f'{i:02d}.png')
                 print('carousel', cname, len(slides), 'slides')
         if which in ('all', 'stories'):
             for name, (html, size) in STORIES.items():
-                render_still(pg, 'story-' + name, html, size, HERE / 'stories' / f'{name}.png')
+                render_still(pg, 'story-' + name, html, size, IG / 'stories' / f'{name}.png')
             print('stories', len(STORIES))
         if which in ('all', 'profile'):
             for name, (html, size) in PROFILE.items():
-                render_still(pg, 'profile-' + name, html, size, HERE / 'profile' / f'{name}.png')
+                render_still(pg, 'profile-' + name, html, size, IG / 'profile' / f'{name}.png')
             print('profile', len(PROFILE))
         b.close()
 

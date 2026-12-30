@@ -3,7 +3,7 @@
 - `birdmap-is-now-biomap.mp4`: the Reel (1080x1920, 28 s, original synthesized score)
 - `birdmap-is-now-biomap-cover.png`: cover image (the name reveal). On the Reel: Edit cover -> Add from camera roll.
 
-Regenerate with `python3 evolve.py` from `docs/social/instagram/`.
+Regenerate with `python3 evolve.py` from `docs/social/tools/instagram/`.
 
 ## Caption
 

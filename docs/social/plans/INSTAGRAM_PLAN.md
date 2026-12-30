@@ -4,7 +4,7 @@ Yes, I can make videos. These are **motion-graphics Reels** (animated type, shap
 I can't film real footage or screen-record your phone. Once the iOS app is installable, record 10-15 seconds of the real app
 and I can cut it into these. Until then, everything here is honest about what exists: an animated explainer, no fake app screens.
 
-Files (all in `docs/social/instagram/`):
+Finished files are in `docs/social/instagram/`; the generators are in `docs/social/tools/instagram/` (`python3 build.py ...` from there):
 
 | Folder | What | Format |
 |---|---|---|
@@ -16,14 +16,14 @@ Files (all in `docs/social/instagram/`):
 | `stories/` | 3 question/poll backgrounds | PNG 1080x1920 |
 | `profile/` | profile picture + 4 highlight covers | PNG |
 | `captions.md` | caption, hashtags and first comment for every post | |
-| `build.py` | regenerates all of it (edit text, run `python3 build.py`) | needs Chrome + ffmpeg |
+| `../tools/instagram/build.py` | regenerates all of it (edit text, run `python3 build.py`) | needs Chrome + ffmpeg |
 
 ## Before you post anything
 
 1. **The web map now has 500 clearly-labelled SAMPLE sightings** (see `ml_pipeline/seed_demo_sightings.py`). "Link in bio" sends
    people there, so don't describe it as real community activity: say "sample data" or "preview". Remove the samples with
    `python seed_demo_sightings.py --remove` when real sightings arrive.
-2. Everything says "iOS app coming soon." Change it when TestFlight/App Store is live (edit `build.py`, re-run, re-upload).
+2. Everything says "iOS app coming soon." Change it when TestFlight/App Store is live (edit `tools/instagram/build.py`, re-run, re-upload).
 3. Credit BirdNET/Cornell properly in the app and check its license before promoting.
 
 ## Set up the account (15 minutes)
@@ -59,7 +59,7 @@ Aim for **3 posts a week** for 4 weeks, plus a Story or two. Consistency beats v
 Lead with the Gen Z Reels (05-08): they're built for shares and the hook lands in the first second. The calm ones (01-04)
 work as the "what is this?" explainers people find on your profile. Pin your best-performing Reel to the top of the grid.
 
-After week 4, repeat with new content: reuse `build.py`, and turn each new blog post into a carousel.
+After week 4, repeat with new content: reuse `tools/instagram/build.py`, and turn each new blog post into a carousel.
 
 ## How to post each type
 
@@ -83,14 +83,14 @@ After week 4, repeat with new content: reuse `build.py`, and turn each new blog 
   claims accuracy, and "works with no signal" is true for identification (you still need signal to post a sighting; the caption says so).
 - **The beat is original** (synthesized in code), so there's nothing to license. If you want a trending sound for reach, turn this
   track down in the app and add one from Instagram's library (availability can be limited on business accounts).
-- **Make your own versions:** edit the text in `genz.py` (it's plain strings), run `python3 build.py genz`. Good ideas to steal:
+- **Make your own versions:** edit the text in `tools/instagram/genz.py` (it's plain strings), run `python3 build.py genz`. Good ideas to steal:
   "birds be like" jokes, "things birders say," and replies to real comments as video replies.
 - No one can promise a video will take off. Post consistently, watch **saves and shares** in Insights, and make more of the winners.
 
 ## The brand campaign ("Look up.")
 
-Separate from the feature Reels above: a quiet black-and-white brand film and four posters live in `docs/campaign/`
-(see `docs/campaign/CAMPAIGN.md`). They are **about the thought, not the app**: no product, no features, no "coming soon",
+Separate from the feature Reels above: a quiet black-and-white brand film and four posters live in `docs/social/campaign/`
+(see `docs/social/plans/CAMPAIGN.md`). They are **about the thought, not the app**: no product, no features, no "coming soon",
 no call to action. Post them alongside the feature content, not instead of it, and don't add app copy to their captions.
 
 ## What works on Instagram (and what doesn't)

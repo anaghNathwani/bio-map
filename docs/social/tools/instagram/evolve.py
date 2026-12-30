@@ -13,7 +13,9 @@ import build
 import testflight as tf
 
 HERE = pathlib.Path(__file__).parent
-OUT = HERE / 'testflight'
+SOCIAL = HERE.parents[1]                 # docs/social (this script lives in docs/social/tools/instagram)
+IG = SOCIAL / 'instagram'                # where the finished Instagram assets live
+OUT = IG / 'announcements' / 'testflight'
 NAME = 'birdmap-is-now-biomap'
 DUR = 24.8
 HOLD, MORPH = 0.3, 0.6          # seconds per organism: pause, then morph

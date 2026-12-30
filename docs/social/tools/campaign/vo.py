@@ -11,7 +11,8 @@ import numpy as np
 import soundfile as sf
 
 HERE = pathlib.Path(__file__).parent
-LINES = HERE / 'vo' / 'lines'
+VO = HERE.parents[1] / 'campaign' / 'look-up' / 'vo'
+LINES = VO / 'lines'
 CACHE = pathlib.Path.home() / '.cache' / 'birdmap-tts'
 VOICE = 'qwen3-soft-v1'
 REF_TEXT = 'The world keeps a diary. You are its handwriting.'
@@ -32,7 +33,7 @@ def synth(text):
         if _k is None:
             from mlx_audio.tts.utils import load_model
             _k = load_model(str(CACHE / 'qwen3-base'))
-        r = list(_k.generate(text=text, ref_audio=str(HERE / 'vo' / 'ref-voice.wav'), ref_text=REF_TEXT, lang_code='english'))
+        r = list(_k.generate(text=text, ref_audio=str(VO / 'ref-voice.wav'), ref_text=REF_TEXT, lang_code='english'))
         s, sr = np.concatenate([np.array(x.audio).astype('float32') for x in r]), _k.sample_rate
         sf.write(str(p), s.astype('float32'), sr)
     s, sr = sf.read(str(p), dtype='float32')

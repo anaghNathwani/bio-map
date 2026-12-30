@@ -16,7 +16,7 @@ birdmap/                 (the GitHub repo; the product is BioMap)
 ├── web/             marketing site and live map (React/Vite)
 ├── ml_pipeline/     model conversion/publishing, live poll, notifier (Python)
 ├── backend/         legacy FastAPI backend (not used by the live app)
-├── docs/            this documentation (and docs/social: Instagram reels, docs/campaign)
+├── docs/            this documentation (and docs/social: all social/marketing assets and their generators; start at docs/social/README.md)
 └── firestore.rules  security rules
 ```
 

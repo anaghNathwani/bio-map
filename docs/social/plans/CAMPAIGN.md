@@ -15,13 +15,13 @@ one-line ending) but none of its words, footage or tagline.
 
 | File | What |
 |---|---|
-| `film/look-up-film-9x16.mp4` | The full film, vertical (Reels, Stories, Shorts). ~75 s |
-| `film/look-up-film-16x9.mp4` | The full film, widescreen (website, YouTube, presentations) |
-| `film/look-up-short-9x16.mp4` | Shorter cut (two lines, then the mark) for feeds and ads |
-| `film/look-up-bumper-9x16.mp4` | ~10 s bumper |
-| `posters/*-4x5.png`, `*-story.png` | 7 posters (feed 1080x1350 and Story 1080x1920). `06-lurks` ("Something lurks around the corner.") is built by `build_lurk.py`; `07-lurks-flock` (same line, a flock in viewfinder brackets) by `build_lurk_flock.py` |
-| `vo/lines/*.wav` | The narration, one file per line (see "Voice") |
-| `build_campaign.py`, `flock.js`, `vo.py`, `score.py` | Regenerate everything (edit the words, re-run) |
+| `campaign/look-up/film/look-up-film-9x16.mp4` | The full film, vertical (Reels, Stories, Shorts). ~75 s |
+| `campaign/look-up/film/look-up-film-16x9.mp4` | The full film, widescreen (website, YouTube, presentations) |
+| `campaign/look-up/film/look-up-short-9x16.mp4` | Shorter cut (two lines, then the mark) for feeds and ads |
+| `campaign/look-up/film/look-up-bumper-9x16.mp4` | ~10 s bumper |
+| `campaign/look-up/posters/*` (01-05) and `campaign/lurks/posters/*` (06-08) | 8 posters (feed 1080x1350 and Story 1080x1920). `06-lurks` ("Something lurks around the corner.") is built by `build_lurk.py`; `07-lurks-flock` (same line, a flock in viewfinder brackets) by `build_lurk_flock.py`; `08-lurks-closer` (a TestFlight "Waiting for Review" card, version number blurred, tucked behind the wall) by `build_lurk_closer.py` |
+| `campaign/look-up/vo/lines/*.wav` | The narration, one file per line (see "Voice") |
+| `tools/campaign/build_campaign.py`, `flock.js`, `vo.py`, `score.py` (and `build_lurk*.py` for 06-08) | Regenerate everything (edit the words, re-run) |
 
 ## How it's made
 
@@ -53,8 +53,8 @@ The film times itself to the narration, so nothing to keep in sync by hand.
 The narration is a **computer-generated stand-in**. It's decent, but this piece is meant for a human. To swap it in:
 
 1. Record each line above in a quiet room (a phone held 15 cm away is fine), warm, low, unhurried, leaving air between lines.
-2. Save each as a WAV over the matching file in `vo/lines/` (same file name).
-3. Run `python3 build_campaign.py film`. The picture re-times itself to your recording.
+2. Save each as a WAV over the matching file in `campaign/look-up/vo/lines/` (same file name).
+3. Run `python3 build_campaign.py film` from `tools/campaign/`. The picture re-times itself to your recording.
 
 Who to ask: a birder, a teacher, a grandparent, someone who sounds like they're talking to one person, not announcing.
 Check the synthetic voice's license/terms before any paid use; the model is Apache-2.0, but a human voice avoids the question.

@@ -15,6 +15,7 @@
 		0D8C44886E89D2193B624861 /* SightingsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9095BDD2008C4B48D9F0C26 /* SightingsWidget.swift */; };
 		0FA55AA1E8C541D7F4D4C5BA /* UploadQueueViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8AF7EFE70EDE33AD461063 /* UploadQueueViews.swift */; };
 		0FC6464E1742A6345EC6F1E7 /* ReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B9E72B09C5FBABBF6EBE821 /* ReportSheet.swift */; };
+		120D7E1F8C49B3BE5FE760F0 /* Pods_BioMap.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6A70D4A548CC675A7B92BA8D /* Pods_BioMap.framework */; };
 		178CF1FCFC34CC23312D1ED9 /* BundledBirdLabels.json in Resources */ = {isa = PBXBuildFile; fileRef = 2E8FBBEF20130794C4590B46 /* BundledBirdLabels.json */; };
 		18B33EDF84386398323FB4F8 /* PreviewSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 366F98A5444E320F3D9C6D48 /* PreviewSupport.swift */; };
 		1AF76B509720D8005F215088 /* ContentSafety.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC8C6DB3C6917BA8B595E6B /* ContentSafety.swift */; };
@@ -29,7 +30,6 @@
 		42314B0A04EA1DD59F8C2CAF /* OrganismData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B03BF08268E2E6A5410517C /* OrganismData.swift */; };
 		443CD92C17D74496DFC018CE /* BirdNETClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F98C6A910E7C2D4BC2808CDA /* BirdNETClassifier.swift */; };
 		466A1092B19D1A9391B2503A /* AudioImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E739AC64350DEF4F9905EA /* AudioImporter.swift */; };
-		4877BF0CC62B56763B4BB1D6 /* Pods_BioMap.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0CF80418B7131C1FFB76E99A /* Pods_BioMap.framework */; };
 		4A260B76E72795D6C77E2A98 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DCB08041A5AEF347B04BBB7 /* FeedbackView.swift */; };
 		4D63E575B33BEEB3AD6D530C /* LiveScopeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7D3539D3D1EC2B0B8A86A2 /* LiveScopeView.swift */; };
 		529DE8C8A0D5376E9EC9867C /* BackgroundUpload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46374564309C80F523A8B4E5 /* BackgroundUpload.swift */; };
@@ -112,7 +112,6 @@
 		053A296A2A5819343BC2E8F2 /* AdaptiveLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptiveLayout.swift; sourceTree = "<group>"; };
 		0C37575471E52718891D9FAF /* BioLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BioLoader.swift; sourceTree = "<group>"; };
 		0C46399C2914A7F950B13819 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
-		0CF80418B7131C1FFB76E99A /* Pods_BioMap.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BioMap.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		112C45936E50DB79321AFD66 /* BundledBirdNET.tflite */ = {isa = PBXFileReference; path = BundledBirdNET.tflite; sourceTree = "<group>"; };
 		11528B44D0B78122DC81010C /* AudioRecorderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderView.swift; sourceTree = "<group>"; };
 		151408506D6C0A1208E8B186 /* BioMapWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BioMapWidgets.swift; sourceTree = "<group>"; };
@@ -132,6 +131,7 @@
 		40C2EB058A1A7955E7ADD2B9 /* AnnotationModerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationModerator.swift; sourceTree = "<group>"; };
 		46374564309C80F523A8B4E5 /* BackgroundUpload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundUpload.swift; sourceTree = "<group>"; };
 		469AEC62ED6B6100510C0888 /* UploadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadManager.swift; sourceTree = "<group>"; };
+		488A0E05D70436972B2E0212 /* Pods-BioMap.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BioMap.release.xcconfig"; path = "Target Support Files/Pods-BioMap/Pods-BioMap.release.xcconfig"; sourceTree = "<group>"; };
 		4B03BF08268E2E6A5410517C /* OrganismData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrganismData.swift; sourceTree = "<group>"; };
 		4DCB08041A5AEF347B04BBB7 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
 		4ECA687EE80F54443FF2010D /* ScopeCameraControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopeCameraControls.swift; sourceTree = "<group>"; };
@@ -143,7 +143,7 @@
 		65046F50830134A2DBE40442 /* TermsAcceptanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsAcceptanceView.swift; sourceTree = "<group>"; };
 		687D4157C5AC88EB3D90E3CF /* ControlIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlIntents.swift; sourceTree = "<group>"; };
 		692635802870C1FF30E7B203 /* AnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationView.swift; sourceTree = "<group>"; };
-		6CABB8B3CB9C2A61FC92497B /* Pods-BioMap.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BioMap.release.xcconfig"; path = "Target Support Files/Pods-BioMap/Pods-BioMap.release.xcconfig"; sourceTree = "<group>"; };
+		6A70D4A548CC675A7B92BA8D /* Pods_BioMap.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_BioMap.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6E9F066666BFF809B649E486 /* AIPredictionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIPredictionCard.swift; sourceTree = "<group>"; };
 		6F1AA91D85EEACB88F890555 /* BundledBirdNETLabels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = BundledBirdNETLabels.json; sourceTree = "<group>"; };
 		71907B3F002980AB0F2204E9 /* BirdInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirdInfo.swift; sourceTree = "<group>"; };
@@ -153,7 +153,6 @@
 		849F9C00C8FCFB6C3AB02683 /* BioMapApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BioMapApp.swift; sourceTree = "<group>"; };
 		84D3F64D31173139DEEB3877 /* FirebaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseService.swift; sourceTree = "<group>"; };
 		8B7D3539D3D1EC2B0B8A86A2 /* LiveScopeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveScopeView.swift; sourceTree = "<group>"; };
-		8E8457A81B213BBD57A43FB7 /* Pods-BioMap.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BioMap.debug.xcconfig"; path = "Target Support Files/Pods-BioMap/Pods-BioMap.debug.xcconfig"; sourceTree = "<group>"; };
 		9A8AF7EFE70EDE33AD461063 /* UploadQueueViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadQueueViews.swift; sourceTree = "<group>"; };
 		A9095BDD2008C4B48D9F0C26 /* SightingsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SightingsWidget.swift; sourceTree = "<group>"; };
 		AAEAA2A9DDBD7B5D701827B4 /* BundledBirdDetector.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = BundledBirdDetector.mlmodel; sourceTree = "<group>"; };
@@ -172,6 +171,7 @@
 		DAA84F8A055F47E9B24F1544 /* SightingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SightingDetailView.swift; sourceTree = "<group>"; };
 		DECB22A086594D117D69A338 /* SightingListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SightingListView.swift; sourceTree = "<group>"; };
 		E0E2E167736D07B37A5EE506 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		E3C356A35C2EA11A3AD26B02 /* Pods-BioMap.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BioMap.debug.xcconfig"; path = "Target Support Files/Pods-BioMap/Pods-BioMap.debug.xcconfig"; sourceTree = "<group>"; };
 		E4551858A3E6A9938A4F8BFE /* AdditionalBirdsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdditionalBirdsSection.swift; sourceTree = "<group>"; };
 		E529F2B08BDA214DC41474EA /* BioMapWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BioMapWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8E9052896B72D8C987E03A6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -192,7 +192,7 @@
 				D8856E67F18B6EABD90CB04F /* FirebaseFirestore in Frameworks */,
 				0B4295CB154CA74577CE65DB /* GoogleSignIn in Frameworks */,
 				6CDA5D2F76EFE16A2D78DDF8 /* GoogleSignInSwift in Frameworks */,
-				4877BF0CC62B56763B4BB1D6 /* Pods_BioMap.framework in Frameworks */,
+				120D7E1F8C49B3BE5FE760F0 /* Pods_BioMap.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -211,16 +211,6 @@
 				469AEC62ED6B6100510C0888 /* UploadManager.swift */,
 			);
 			path = Networking;
-			sourceTree = "<group>";
-		};
-		0AE6166A0F554FB4683908C2 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				8E8457A81B213BBD57A43FB7 /* Pods-BioMap.debug.xcconfig */,
-				6CABB8B3CB9C2A61FC92497B /* Pods-BioMap.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		1483D7198027487A73D06A61 /* Bundled */ = {
@@ -376,6 +366,16 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		8DB26BFF65893FD5D88EB87D /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				E3C356A35C2EA11A3AD26B02 /* Pods-BioMap.debug.xcconfig */,
+				488A0E05D70436972B2E0212 /* Pods-BioMap.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
 		A02068C4620CF409319D3E44 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -392,10 +392,10 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		A2B97FDA0C750E8EB3F43161 /* Frameworks */ = {
+		AD82DA72CCC13C33B8D4ABBA /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				0CF80418B7131C1FFB76E99A /* Pods_BioMap.framework */,
+				6A70D4A548CC675A7B92BA8D /* Pods_BioMap.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -433,8 +433,8 @@
 				57E71D859ADB8E3025F2BF7E /* BioMap */,
 				5522548D9BF95C4E470DFDB1 /* BioMapWidgets */,
 				452F232E1F34F99B1BECCE4D /* Products */,
-				0AE6166A0F554FB4683908C2 /* Pods */,
-				A2B97FDA0C750E8EB3F43161 /* Frameworks */,
+				8DB26BFF65893FD5D88EB87D /* Pods */,
+				AD82DA72CCC13C33B8D4ABBA /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -461,7 +461,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 090B8403561E08DED2E39D73 /* Build configuration list for PBXNativeTarget "BioMap" */;
 			buildPhases = (
-				550B4D66141E3F96CA6A3680 /* [CP] Check Pods Manifest.lock */,
+				FAE0B056D5F23CB443B9FCCD /* [CP] Check Pods Manifest.lock */,
 				BA539C66B41EDE6FF23CCB30 /* Sources */,
 				D833CCD5A16E4294CE8D943C /* Resources */,
 				5809CA2CA58505EAE86A1514 /* Frameworks */,
@@ -555,7 +555,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		550B4D66141E3F96CA6A3680 /* [CP] Check Pods Manifest.lock */ = {
+		FAE0B056D5F23CB443B9FCCD /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -703,7 +703,7 @@
 		};
 		87FBB15AECCF8E8E18854849 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6CABB8B3CB9C2A61FC92497B /* Pods-BioMap.release.xcconfig */;
+			baseConfigurationReference = 488A0E05D70436972B2E0212 /* Pods-BioMap.release.xcconfig */;
 			buildSettings = {
 				API_BASE_URL = "https://birdmap-api.onrender.com";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -849,7 +849,7 @@
 		};
 		FF63533138AB18BBC202D002 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8E8457A81B213BBD57A43FB7 /* Pods-BioMap.debug.xcconfig */;
+			baseConfigurationReference = E3C356A35C2EA11A3AD26B02 /* Pods-BioMap.debug.xcconfig */;
 			buildSettings = {
 				API_BASE_URL = "http://localhost:8000";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;

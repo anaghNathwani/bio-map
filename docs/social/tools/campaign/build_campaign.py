@@ -11,8 +11,11 @@ TTS (vo.py) and the score is synthesized (score.py). No stock footage, photos or
 import json, pathlib, re, shutil, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).parent
+SOCIAL = HERE.parents[1]                 # docs/social (this script lives in docs/social/tools/campaign)
+LOOKUP = SOCIAL / 'campaign' / 'look-up'  # "Look up." film, posters 01-05, narration
+LURKS = SOCIAL / 'campaign' / 'lurks'     # "Something lurks around the corner" posters 06-08
 SRC = HERE / 'src'
-FONTS = '../../social/instagram/src/fonts'
+FONTS = '../../instagram/src/fonts'
 FLOCK = (HERE / 'flock.js').read_text()
 BIRD_PATH = "M6 27C11 14 21 7 34 7c2.7 0 5 .4 7 1.1-1.8 1-3.3 2.3-4.4 4C40 12.4 43 13.4 45 15.3c-3 .3-5.6 1.4-7.7 3.2 1 6.7-1.2 13-6.4 17.6C25.8 41.4 18.8 43.6 11 42.4c3.6-1 6.6-2.9 8.8-5.5-5-.4-9.4-3-12.2-7.1 2.6.7 5.1.6 7.4-.4C11 27.8 7.9 25 6 21.2"
 def bird(size, color='#fff', sw=2.1):
@@ -169,17 +172,17 @@ def main(which):
             pl = plan(FULL, 4.0, 7.5)
             print('film length', round(pl['dur'], 1), 's; formation starts', round(pl['form_a'], 1))
             for tt, tag in [(30, 'flock'), (pl['form_a'] - 4, 'gather'), (pl['form_a'] + 3.4, 'forming'), (pl['form_a'] + 7.6, 'mark')]:
-                shot(pg, f'test-{tag}', film_html(1080, 1920, pl), 1080, 1920, HERE / 'film' / f'test-{tag}.png', t=tt)
+                shot(pg, f'test-{tag}', film_html(1080, 1920, pl), 1080, 1920, LOOKUP / 'film' / f'test-{tag}.png', t=tt)
         if which in ('all', 'posters'):
             for name, (hl, sub, dark, steps, seed, form) in POSTERS.items():
-                shot(pg, 'poster-' + name, poster_html(1080, 1350, hl, sub, dark, steps, seed, form=form), 1080, 1350, HERE / 'posters' / f'{name}-4x5.png')
-                shot(pg, 'poster-s-' + name, poster_html(1080, 1920, hl, sub, dark, steps, seed, cy=.32, form=form), 1080, 1920, HERE / 'posters' / f'{name}-story.png')
+                shot(pg, 'poster-' + name, poster_html(1080, 1350, hl, sub, dark, steps, seed, form=form), 1080, 1350, LOOKUP / 'posters' / f'{name}-4x5.png')
+                shot(pg, 'poster-s-' + name, poster_html(1080, 1920, hl, sub, dark, steps, seed, cy=.32, form=form), 1080, 1920, LOOKUP / 'posters' / f'{name}-story.png')
         if which in ('all', 'film'):
             import score
             for name, (w, h, script, intro, fd) in FILMS.items():
                 if len(sys.argv) > 2 and sys.argv[2] not in name: continue
                 pl = plan(script, intro, fd)
-                out = HERE / 'film' / f'{name}.mp4'
+                out = LOOKUP / 'film' / f'{name}.mp4'
                 print('rendering', name, f"{pl['dur']:.1f}s", flush=True)
                 render_video(pg, name, film_html(w, h, pl), w, h, pl['dur'], out)
                 score.mux(out, pl['dur'], (intro + 1.0, pl['form_a'] - 5, pl['form_a'] + pl['form_dur'] * 0.6, pl['fin_at'] + 1.0), pl['events'])

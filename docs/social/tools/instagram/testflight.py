@@ -15,7 +15,9 @@ import audio
 import build
 
 HERE = pathlib.Path(__file__).parent
-OUT = HERE / 'testflight'
+SOCIAL = HERE.parents[1]                 # docs/social (this script lives in docs/social/tools/instagram)
+IG = SOCIAL / 'instagram'                # where the finished Instagram assets live
+OUT = IG / 'announcements' / 'testflight'
 LINK = 'https://testflight.apple.com/join/ZcyddckA'
 LINK_SHORT = 'testflight.apple.com/join/ZcyddckA'
 NAME = 'testflight-is-live'
@@ -30,7 +32,7 @@ TAPS = [  # (time, x, y) in phone-screen points
     (5.7, 182, 202), (11.3, 201, 455), (15.3, 201, 560), (17.3, 201, 560), (20.9, 247.7, 257)]
 
 # The same organism outlines the website and the iOS app use (web/scripts/gen_organisms.py).
-_src = (HERE.parents[2] / 'web/src/lib/organisms.js').read_text()
+_src = (HERE.parents[3] / 'web/src/lib/organisms.js').read_text()
 ORGANISMS = [{'name': n, 'r': json.loads(r)} for n, r in re.findall(r'name: "([^"]+)", r: (\[[^\]]+\])', _src)]
 
 CSS = """

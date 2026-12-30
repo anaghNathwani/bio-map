@@ -3,7 +3,7 @@ Synthesized in numpy (no samples). Loudness is deliberately quiet and dynamic: i
 """
 import pathlib, subprocess, tempfile, wave, sys
 import numpy as np
-sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / 'social' / 'instagram'))
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / 'instagram'))
 import audio as A
 
 SR = A.SR

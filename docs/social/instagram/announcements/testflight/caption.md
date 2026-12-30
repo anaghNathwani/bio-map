@@ -5,7 +5,7 @@ Files in this folder:
 - `testflight-is-live.mp4`: the Reel (1080x1920, 30 s, original synthesized score)
 - `testflight-is-live-cover.png`: cover image (the link card). On the Reel: Edit cover -> Add from camera roll.
 
-Regenerate with `python3 testflight.py` from `docs/social/instagram/`.
+Regenerate with `python3 testflight.py` from `docs/social/tools/instagram/`.
 
 ## Caption
 

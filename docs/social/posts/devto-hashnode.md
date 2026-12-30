@@ -12,7 +12,7 @@ published: true
 description: The photo and sound models behind BioMap run on your phone, so you get a species suggestion even with no signal.
 tags: ios, machinelearning, swift, opensource
 canonical_url: https://getbiomap.web.app/blog/identify-birds-without-internet
-cover_image: <upload docs/social/images/01-hero.png>
+cover_image: <upload docs/social/share-images/01-hero.png>
 ---
 ```
 

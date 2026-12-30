@@ -1,7 +1,7 @@
 # Bluesky and Mastodon
 
 Bluesky limit: 300 characters. Mastodon (mastodon.social): 500. Everything below fits Bluesky, so it works on both.
-Add the alt text from `../SOCIAL_PLAN.md` to every image. Pair each post with the image noted.
+Add the alt text from `../plans/SOCIAL_PLAN.md` to every image. Pair each post with the image noted.
 
 Hashtags: Bluesky `#birding #birdsofbluesky`. Mastodon `#birding #Birds #CitizenScience #iOSDev`.
 

@@ -1,0 +1,18 @@
+{
+  "_note": "Which clip (and where in it) each feature uses, in order; 'outro' is the final 'Look closer.' shot. Times are seconds into the clip.",
+  "features": [
+    {"clip": "06-bird-branch-vertical.mp4", "start": 1.0},
+    {"clip": "05-bird-foliage-vertical.mp4", "start": 2.0},
+    {"clip": "01-flock-vertical.mp4", "start": 0.0},
+    {"clip": "08-binoculars.mp4", "start": 2.0},
+    {"clip": "10-sparrow.mp4", "start": 3.0},
+    {"clip": "02-sunset-birds-vertical.mp4", "start": 3.0},
+    {"clip": "04-hummingbird-slowmo.mp4", "start": 6.0},
+    {"clip": "07-eagle.mp4", "start": 10.0},
+    {"clip": "03-hummingbird-feeder-vertical.mp4", "start": 5.0},
+    {"clip": "09-aerial-flock.mp4", "start": 1.0},
+    {"clip": "07-eagle.mp4", "start": 70.0},
+    {"clip": "02-sunset-birds-vertical.mp4", "start": 9.0}
+  ],
+  "outro": {"clip": "10-sparrow.mp4", "start": 20.0}
+}

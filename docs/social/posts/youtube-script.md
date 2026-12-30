@@ -4,7 +4,7 @@ Record after the map has sightings and, ideally, when the iOS build is installab
 browser map. Voiceover, calm pace, no music needed.
 
 **Title:** BioMap: identify birds by photo and sound, on your phone
-**Thumbnail:** `images/01-hero.png`
+**Thumbnail:** `../share-images/01-hero.png`
 
 ## Script (about 75 seconds)
 

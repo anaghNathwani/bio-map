@@ -10,7 +10,9 @@ import pathlib, shutil, subprocess, tempfile
 import testflight
 
 HERE = pathlib.Path(__file__).parent
-D = HERE / 'testflight'
+SOCIAL = HERE.parents[1]                 # docs/social (this script lives in docs/social/tools/instagram)
+IG = SOCIAL / 'instagram'                # where the finished Instagram assets live
+D = IG / 'announcements' / 'testflight'
 A = D / 'birdmap-is-now-biomap.mp4'
 OUT = D / 'biomap-final-ad.mp4'
 CUT, FADE = 20.9, 0.6      # keep the story up to 20.9 s (just after "New name." fades), crossfade 0.6 s
