@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app'
-import { getFirestore, collection, getDocs, orderBy, limit, query, addDoc, serverTimestamp } from 'firebase/firestore'
+import { getFirestore, collection, getDocs, orderBy, limit, query, addDoc, serverTimestamp, doc, getDoc } from 'firebase/firestore'
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -13,14 +13,54 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig)
 export const db = getFirestore(app)
 
+// Photos and recordings live inside the sighting documents as base64 (up to ~900 KB each) and the
+// web SDK cannot leave fields out of a query, so the map list goes through Firestore's REST API,
+// which can. Loading the whole collection with getDocs cost ~140 MB per map visit.
+const LIST_FIELDS = [
+  'latitude', 'longitude', 'mediaType', 'topSpecies', 'aiSpeciesSuggestion', 'aiConfidence',
+  'annotationCount', 'notes',
+]
+
 export async function fetchSightings(maxResults = 500) {
-  const q = query(
-    collection(db, 'sightings'),
-    orderBy('createdAt', 'desc'),
-    limit(maxResults)
+  const { projectId, apiKey } = firebaseConfig
+  const res = await fetch(
+    `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:runQuery?key=${apiKey}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'sightings' }],
+          select: { fields: LIST_FIELDS.map(fieldPath => ({ fieldPath })) },
+          orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }],
+          limit: maxResults,
+        },
+      }),
+    }
   )
-  const snap = await getDocs(q)
-  return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+  if (!res.ok) throw new Error(`Firestore query failed: ${res.status}`)
+  const rows = await res.json()
+  // REST wraps each value in its type ({ doubleValue: 1.5 }); integers arrive as strings.
+  const plain = v => ('integerValue' in v ? Number(v.integerValue) : Object.values(v)[0])
+  return rows.filter(r => r.document).map(({ document: d }) => ({
+    id: d.name.split('/').pop(),
+    ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, plain(v)])),
+  }))
+}
+
+const mediaCache = new Map()
+
+/** One sighting's photo or recording, fetched when its pin is opened. */
+export function fetchSightingMedia(id) {
+  if (!mediaCache.has(id)) {
+    const request = getDoc(doc(db, 'sightings', id)).then(snap => {
+      const { photoURL, thumbnailURL, audioURL } = snap.data() || {}
+      return { photoURL, thumbnailURL, audioURL }
+    })
+    request.catch(() => mediaCache.delete(id))
+    mediaCache.set(id, request)
+  }
+  return mediaCache.get(id)
 }
 
 /**

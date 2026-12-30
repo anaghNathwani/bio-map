@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { fetchSightingMedia } from '../firebase.js'
 import './SightingPopup.css'
 
 function speciesName(s) {
@@ -20,21 +21,34 @@ export default function SightingPopup({ sighting: s, onClose }) {
   const isAudio = s.mediaType === 'audio'
   const conf = s.aiConfidence ? Math.round(s.aiConfidence * 100) : null
 
+  // The list carries no media; App keys this component by sighting id.
+  const [media, setMedia] = useState(null)
+  useEffect(() => {
+    let open = true
+    fetchSightingMedia(s.id)
+      .then(m => open && setMedia(m))
+      .catch(() => open && setMedia({ failed: true }))
+    return () => { open = false }
+  }, [s.id])
+  const photo = media?.thumbnailURL || media?.photoURL
+  const status = !media ? 'Loading…' : media.failed ? 'Couldn’t load' : null
+
   return (
     <div className="sighting-popup">
       <button className="sighting-popup-close-btn" onClick={onClose}>✕</button>
 
-      {isAudio ? (
-        <div className="sighting-popup-audio-placeholder">🎙️</div>
-      ) : s.thumbnailURL || s.photoURL ? (
-        <img src={s.thumbnailURL || s.photoURL} alt={name} className="sighting-popup-photo" />
+      {!isAudio && photo ? (
+        <img src={photo} alt={name} className="sighting-popup-photo" />
       ) : (
-        <div className="sighting-popup-audio-placeholder">🐦</div>
+        <div className="sighting-popup-audio-placeholder">
+          {isAudio ? '🎙️' : '🐦'}
+          {status && <span className="sighting-popup-status">{status}</span>}
+        </div>
       )}
 
-      {isAudio && s.audioURL && (
+      {isAudio && media?.audioURL && (
         <audio controls className="sighting-popup-audio-player">
-          <source src={s.audioURL} />
+          <source src={media.audioURL} />
         </audio>
       )}
 

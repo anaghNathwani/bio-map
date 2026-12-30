@@ -12,6 +12,9 @@ import { fetchSightings } from './firebase.js'
 import usePageMeta from './lib/pageMeta.js'
 import './App.css'
 
+// Each refresh costs one Firestore read per sighting, out of 50,000 free a day.
+const REFRESH_MS = 5 * 60 * 1000
+
 const photoIcon = L.divIcon({
   html: `<div class="marker-dot marker-dot--photo"></div>`,
   className: '',
@@ -72,17 +75,34 @@ export default function App() {
       const data = await fetchSightings(500)
       setSightings(data)
       setCount(data.length)
+      return true
     } catch (e) {
       console.warn('Firestore fetch failed:', e)
+      return false
     } finally {
       setLoaded(true)
     }
   }, [])
 
   useEffect(() => {
-    loadSightings()
-    const interval = setInterval(loadSightings, 30000)
-    return () => clearInterval(interval)
+    // Only a successful load counts as fresh, so a failed one is retried on the next tick.
+    let last = 0
+    let busy = false
+    const load = async () => {
+      busy = true
+      if (await loadSightings()) last = Date.now()
+      busy = false
+    }
+    const refreshIfStale = () => {
+      if (!busy && !document.hidden && Date.now() - last >= REFRESH_MS) load()
+    }
+    load()
+    const interval = setInterval(refreshIfStale, 30000)
+    document.addEventListener('visibilitychange', refreshIfStale)
+    return () => {
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', refreshIfStale)
+    }
   }, [loadSightings])
 
   // Sync markers when filtered list changes
@@ -128,7 +148,7 @@ export default function App() {
         </div>
 
         {selected && (
-          <SightingPopup sighting={selected} onClose={() => setSelected(null)} />
+          <SightingPopup key={selected.id} sighting={selected} onClose={() => setSelected(null)} />
         )}
       </div>
     </div>

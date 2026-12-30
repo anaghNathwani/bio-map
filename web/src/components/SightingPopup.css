@@ -110,3 +110,9 @@
   border-radius: 8px;
   border: 1px solid rgba(228, 162, 114, .2);
 }
+
+.sighting-popup-status {
+  margin-left: 10px;
+  font-size: 13px;
+  color: #a3a3a0;
+}
